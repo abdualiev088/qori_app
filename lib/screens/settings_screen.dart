@@ -3,6 +3,7 @@ import 'package:flutter/services.dart';
 
 import '../data/auth_api.dart';
 import '../data/learned_store.dart';
+import '../data/links.dart';
 import '../data/locale_store.dart';
 import '../data/plan_store.dart';
 import '../data/surahs.dart' show surahAyahCounts;
@@ -124,7 +125,10 @@ class SettingsScreen extends StatelessWidget {
         _Group(children: [
           _InfoRow(icon: Icons.info_outline_rounded, title: l.version, value: appVersion),
           _InfoRow(icon: Icons.record_voice_over_outlined, title: l.reciter, value: reciterName),
-          _InfoRow(icon: Icons.shield_outlined, title: l.privacyPolicyTitle, soon: true),
+          _PressTint(
+            onTap: () => Links.open(Links.privacyPolicy),
+            child: _InfoRow(icon: Icons.shield_outlined, title: l.privacyPolicyTitle, link: true),
+          ),
           _InfoRow(icon: Icons.mail_outline_rounded, title: l.contactUs, soon: true),
         ]),
         const SizedBox(height: 16),
@@ -552,7 +556,7 @@ class _SwitchRow extends StatelessWidget {
 }
 
 class _InfoRow extends StatelessWidget {
-  const _InfoRow({required this.icon, required this.title, this.value, this.soon = false});
+  const _InfoRow({required this.icon, required this.title, this.value, this.soon = false, this.link = false});
 
   final IconData icon;
   final String title;
@@ -560,6 +564,9 @@ class _InfoRow extends StatelessWidget {
 
   /// Not available yet: a muted "Soon" tag instead of a value.
   final bool soon;
+
+  /// Opens a web page: an outward arrow at the end. The tap is the parent's.
+  final bool link;
 
   @override
   Widget build(BuildContext context) => MergeSemantics(
@@ -584,7 +591,9 @@ class _InfoRow extends StatelessWidget {
                       style: HText.inter(size: 12, weight: FontWeight.w600, color: HColors.inkMuted)),
                 )
               else if (value != null)
-                Text(value!, style: HText.inter(size: 14, color: HColors.ink2, tabular: true)),
+                Text(value!, style: HText.inter(size: 14, color: HColors.ink2, tabular: true))
+              else if (link)
+                Icon(Icons.north_east_rounded, size: 16, color: HColors.inkMuted),
             ]),
           ),
         ),

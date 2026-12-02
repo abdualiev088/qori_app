@@ -1,6 +1,8 @@
+import 'package:flutter/gestures.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 
+import '../data/links.dart';
 import '../theme/tokens.dart';
 import 'glass.dart';
 import 'hifdth_card.dart';
@@ -454,8 +456,23 @@ class PasswordRules extends StatelessWidget {
   }
 }
 
-class TermsFooter extends StatelessWidget {
+/// "By continuing you agree to the Terms and Privacy Policy." under the sign-in
+/// steps. Privacy Policy opens the policy page; Terms has no page yet.
+class TermsFooter extends StatefulWidget {
   const TermsFooter({super.key});
+
+  @override
+  State<TermsFooter> createState() => _TermsFooterState();
+}
+
+class _TermsFooterState extends State<TermsFooter> {
+  final _openPrivacy = TapGestureRecognizer()..onTap = () => Links.open(Links.privacyPolicy);
+
+  @override
+  void dispose() {
+    _openPrivacy.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -463,13 +480,13 @@ class TermsFooter extends StatelessWidget {
     // The sentence comes whole from the translation; the two links are cut out
     // of it by their markers, so each language keeps its own word order.
     final l = context.l10n;
-    final parts = l.termsSentence('\u0001', '\u0002').split(RegExp('(?=[\u0001\u0002])|(?<=[\u0001\u0002])'));
+    final parts = l.termsSentence('', '').split(RegExp('(?=[])|(?<=[])'));
     return Text.rich(
       TextSpan(children: [
         for (final p in parts)
           switch (p) {
-            '\u0001' => TextSpan(text: l.terms, style: link),
-            '\u0002' => TextSpan(text: l.privacyPolicy, style: link),
+            '' => TextSpan(text: l.terms, style: link),
+            '' => TextSpan(text: l.privacyPolicy, style: link, recognizer: _openPrivacy),
             _ => TextSpan(text: p),
           },
       ]),

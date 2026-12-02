@@ -10,7 +10,7 @@
 - [x] Android applicationId `com.abdualiev088.qori`, как bundle id на iOS. Название на экране телефона — «Qori». (Claude)
 - [x] Подпись Android-релиза читается из `android/key.properties` (не в git). (Claude)
 - [x] Flutter обновлён до 3.50.1; `flutter analyze` без ошибок и предупреждений, `flutter test` — 102 из 102. (Claude)
-- [ ] Ссылки Privacy Policy и Terms на экране входа сейчас просто текст: сделать их ссылками на страницы из п. 4. (Claude, когда будут адреса)
+- [x] Privacy Policy — ссылка на экране входа и в Настройках → О приложении. Terms пока просто текст: страницы условий нет.
 - [ ] Иконка приложения и экран запуска (сейчас стандартные Flutter). (дизайн → Claude)
 - [ ] Встроенный Al-Qalam (18 МБ в `assets/audio`): когда аудио будет на сервере, решить, оставлять ли его в сборке.
 
@@ -38,7 +38,8 @@
 
 - [x] Apple Developer Program: индивидуальный аккаунт, team `MKY9D343NM`, продление 23.08.2027. App ID `com.abdualiev088.qori` и приложение Qori в App Store Connect созданы. (Claude)
 - [ ] Google Play Console (разовые $25). Для личного аккаунта, созданного после ноября 2023, Google требует закрытое тестирование: 12 тестировщиков в течение 14 дней до выхода в продакшен. Internal testing (до 100 человек) доступен сразу.
-- [ ] Страница политики конфиденциальности (что собираем: email, имя, прогресс; как удалить аккаунт) и условия использования, по публичным адресам.
+- [x] Политика конфиденциальности: https://qori-legal.pages.dev/privacy (en + ru; исходник `legal/`, Cloudflare Pages, проект qori-legal в аккаунте appsforteammates — обновлять загрузкой файлов в проект). Этот адрес — в App Store Connect → App Privacy → Privacy Policy URL.
+- [ ] Условия использования (Terms) — страницы пока нет.
 - [ ] Разрешение чтеца (или правообладателя mp3quran) на использование записей в приложении.
 
 ## 5. iOS → TestFlight

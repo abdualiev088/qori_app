@@ -143,7 +143,7 @@ The rules are in `lib/data/progress_sync.dart`.
 - The bottom nav has four tabs: **Home**, **Player**, **My Method** and **Settings** (gear).
 - **Language:** English (default), Russian, Uzbek in Latin script and Uzbek in Cyrillic, each listed by its own name only; the Uzbek ones say their script: "Oʻzbekcha (lotin)", "Ўзбекча (кирилл)". The choice applies at once and is saved on the device (`hifdth.locale.v1`); the phone's own language is not used yet. Surah meanings and the English ayah translation stay English for now. Surah names stay in their transliteration.
 - **Playback:** the same repeat count (1, 3, 5, 7, 10, ∞) and "Then next ayah" switch the player uses; changing them here changes the player.
-- **About:** version, reciter; Privacy policy and Contact us are marked "Soon".
+- **About:** version, reciter; Privacy policy opens https://qori-legal.pages.dev/privacy (source: `legal/`, Cloudflare Pages project qori-legal in the team account). Contact us is marked "Soon".
 - **Small Hifdth:** when Home scrolls and Hifdth flies to the corner, it turns happy (green) on the way and stays happy there whatever the plan's mood; it takes the real mood back as it lands in the card.
 
 ## 12. Not built yet
