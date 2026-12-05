@@ -38,7 +38,7 @@
 
 - [x] Apple Developer Program: индивидуальный аккаунт, team `MKY9D343NM`, продление 23.08.2027. App ID `com.abdualiev088.qori` и приложение Qori в App Store Connect созданы. (Claude)
 - [ ] Google Play Console (разовые $25). Для личного аккаунта, созданного после ноября 2023, Google требует закрытое тестирование: 12 тестировщиков в течение 14 дней до выхода в продакшен. Internal testing (до 100 человек) доступен сразу.
-- [x] Политика конфиденциальности: https://qori-legal.pages.dev/privacy (en + ru; исходник `legal/`, Cloudflare Pages, проект qori-legal в аккаунте appsforteammates — обновлять загрузкой файлов в проект). Этот адрес — в App Store Connect → App Privacy → Privacy Policy URL.
+- [x] Политика конфиденциальности: https://qori-legal.pages.dev/privacy (en + ru; исходник `legal/`, Cloudflare Pages, проект qori-legal в аккаунте appsforteammates — обновлять загрузкой файлов в проект). Этот адрес — в App Store Connect → App Privacy → Privacy Policy URL. Страница поддержки (Support URL) — https://qori-legal.pages.dev/support. Тексты страницы в App Store и ответы App Privacy — `docs/APP_STORE.md`.
 - [ ] Условия использования (Terms) — страницы пока нет.
 - [ ] Разрешение чтеца (или правообладателя mp3quran) на использование записей в приложении.
 
@@ -47,7 +47,7 @@
 - [x] В App Store Connect создать приложение с bundle id `com.abdualiev088.qori`. (Claude)
 - [x] Sign in with Apple: capability включена у App ID, профиль «Qori App Store» перевыпущен, `ios/Runner/Runner.entitlements`. (Claude)
 - [x] Google Sign-In: проект Google Cloud «Qori» (`qori-516014`, аккаунт maxparis956@gmail.com), клиенты «Qori iOS» и «Qori server» (web). ID — значения по умолчанию в `lib/data/social_sign_in.dart`, reversed iOS ID — URL scheme в `Info.plist`. (Claude)
-- [ ] Google: экран согласия в режиме Testing — войти могут только test users. Перед выходом нажать Publish app (Audience); для email/profile проверка Google не нужна.
+- [x] Google: экран согласия опубликован (In production) — войти может любой аккаунт Google. Название Qori на этом экране Google пока не показывает: для этого нужна проверка бренда (Branding), её лучше проходить со своим доменом.
 - [x] Бэкенд на Render: сервис `qori-api` (Frankfurt, бесплатный план) — `https://qori-api.onrender.com/v1`, база — Neon-проект qori; в Codemagic адрес задан в `codemagic.yaml`. Бесплатный сервер засыпает через ~15 мин без запросов, первый запрос ждёт до минуты.
 - [x] Бэкенд: web client ID `665244744578-jftm0h5vvp7tgvm2frc9564dk1hsim82.apps.googleusercontent.com` в `GOOGLE_CLIENT_IDS`, bundle id `com.abdualiev088.qori` — аудитория для Apple.
 - [ ] Заполнить App Privacy (какие данные собираются) и Export Compliance (только HTTPS → обычно «нет»).

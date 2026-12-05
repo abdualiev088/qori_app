@@ -1,0 +1,158 @@
+# Страница Qori в App Store
+
+Тексты для App Store Connect (приложение 6839614827, версия 1.0.0). Копируются в поля как есть. Блоки ```` ``` ```` — содержимое полей. Если меняется то, что приложение умеет или какие данные собирает, меняется и этот файл.
+
+## Общее
+
+| Поле | Значение |
+| --- | --- |
+| Primary language | English (U.S.), вторая локализация — Russian |
+| Category | Education; Secondary — Reference |
+| Price | Free |
+| Privacy Policy URL | https://qori-legal.pages.dev/privacy |
+| Support URL | https://qori-legal.pages.dev/support |
+| Copyright | 2026 + имя владельца аккаунта разработчика |
+| Content Rights | Есть чужой контент (чтение Корана, перевод Sahih International). Ответить «есть права» можно только после разрешений |
+
+## English (U.S.)
+
+Subtitle (до 30):
+```subtitle-en
+Memorize the Quran by ayah
+```
+Promotional text (до 170):
+```promo-en
+Listen to one ayah as many times as you need, follow a daily plan, and watch your memorized surahs add up. No ads.
+```
+Keywords (до 100 байт):
+```keywords-en
+hifz,hifdh,quran,koran,memorization,surah,recitation,islam,muslim,tajweed,repeat,audio,juz,hafiz
+```
+Description (до 4000):
+```description-en
+Qori helps you memorize the Quran, one ayah at a time.
+
+LISTEN AND REPEAT
+• All 114 surahs, ayah by ayah
+• Repeat each ayah 1, 3, 5, 7 or 10 times, or without end
+• Pick the ayahs you are working on and play only those
+• Arabic text with an English translation
+• Keeps playing with the screen locked
+• Recitations you have played stay on your phone for listening offline
+
+FOLLOW A PLAN
+• The "33 repetitions" method: learn a new portion in the evening, then recite it from memory on the next three mornings
+• Choose where to start, where to finish, how many lines a day, and your rest day
+• See today's tasks, your streak, and the day you will finish
+• Missed an evening? The plan adjusts
+
+SEE YOUR PROGRESS
+• Mark the ayahs you know and see every surah on one map
+• With a free account, your memorized ayahs are saved and follow you to your other devices
+
+MEET HIFDTH
+Your round companion is happy when you are on track and worries a little when you fall behind.
+
+The player and the plan work without an account. Marking memorized ayahs needs a free one: sign in with Apple, Google or email.
+
+No ads. No subscriptions.
+
+Available in English, Russian and Uzbek.
+```
+What's New для первой версии не заполняется.
+
+## Russian
+
+Subtitle (до 30):
+```subtitle-ru
+Заучивание Корана по аятам
+```
+Promotional text (до 170):
+```promo-ru
+Слушайте один аят столько раз, сколько нужно, идите по плану на каждый день и смотрите, как растёт число выученных сур. Без рекламы.
+```
+Keywords (до 100 байт; русская буква — 2 байта):
+```keywords-ru
+хифз,сура,коран,ислам,намаз,таджвид,хафиз,hifz,quran
+```
+Description (до 4000):
+```description-ru
+Qori помогает заучивать Коран аят за аятом.
+
+СЛУШАЙТЕ И ПОВТОРЯЙТЕ
+• Все 114 сур по аятам
+• Повтор каждого аята 1, 3, 5, 7 или 10 раз либо без остановки
+• Выберите нужные аяты и слушайте только их
+• Арабский текст с переводом на английский
+• Играет при заблокированном экране
+• Прослушанное остаётся на телефоне и доступно без интернета
+
+ИДИТЕ ПО ПЛАНУ
+• Метод «33 повторения»: вечером учите новый отрывок, затем три утра подряд читаете его наизусть
+• Выберите, откуда начать и где закончить, сколько строк учить в день и когда отдыхать
+• Задачи на сегодня, серия дней и дата завершения всегда перед глазами
+• Пропустили вечер — план подстроится
+
+СМОТРИТЕ НА ПРОГРЕСС
+• Отмечайте выученные аяты и смотрите на все суры сразу
+• С бесплатным аккаунтом выученные аяты сохраняются и доступны на других ваших устройствах
+
+ПОЗНАКОМЬТЕСЬ С HIFDTH
+Круглый помощник радуется, когда вы идёте по плану, и немного волнуется, когда отстаёте.
+
+Плеер и план работают без аккаунта. Чтобы отмечать выученное, нужен бесплатный аккаунт: войдите через Apple, Google или по email.
+
+Без рекламы и подписок.
+
+Языки приложения: русский, узбекский, английский.
+```
+
+## App Privacy
+
+«Do you collect data?» — **Yes**. Tracking — **No** для всех типов. Всё связано с личностью (Linked to you).
+
+| Тип данных | Зачем | Кто собирает |
+| --- | --- | --- |
+| Name | App Functionality | Qori, вход Google |
+| Email Address | App Functionality | Qori, вход Google |
+| User ID | App Functionality, Analytics | Qori, вход Google |
+| Other User Content (выученные аяты) | App Functionality | Qori |
+| Phone Number | App Functionality | вход Google |
+| Coarse Location | App Functionality | вход Google |
+| Device ID | Analytics | вход Google |
+| Other Usage Data | Analytics | вход Google |
+| Other Data Types | App Functionality, Analytics | вход Google |
+
+Строки «вход Google» — то, что библиотека Google Sign-In сама заявляет в своём `PrivacyInfo.xcprivacy` (проверено 2026-12-03). Apple требует указывать и данные, которые собирают чужие библиотеки.
+
+## Age Rating
+
+На все вопросы о содержании — **None / No**. Нет рекламы, чатов, публикаций пользователей, открытого браузера, азартных игр, покупок. Ожидаемый рейтинг — 4+. Made for Kids — нет.
+
+## App Review Information
+
+- Sign-in required: **Yes**. Нужен тестовый аккаунт (email и пароль): создать в приложении и ввести в поля самим, сюда не записывать.
+- Notes:
+```notes
+The Player and My Method tabs work without an account. Marking memorized ayahs on the Home tab needs an account: please use the demo account above, or Sign in with Apple.
+
+Background audio: the Player tab keeps reciting while the screen is locked. Open any surah and tap an ayah to start.
+
+To delete an account: Settings, tap the profile card at the top, then Delete account.
+
+The first sign-in may take up to a minute while the server wakes up.
+```
+Последний абзац убрать, когда сервер будет на платном плане Render. С засыпающим сервером на проверку лучше не отправлять.
+
+## Скриншоты
+
+- iPhone (обязательно): 1320×2868, 1290×2796 или 1206×2622, до 10 штук. Кадры: Home с планом, плеер с повтором, список сур, My Method, карта прогресса.
+- iPad 13" (2064×2752) обязателен, пока приложение заявлено и для iPad (`TARGETED_DEVICE_FAMILY = "1,2"`).
+
+## Мешает отправке на проверку
+
+- [ ] Иконка: сейчас логотип Flutter.
+- [ ] Скриншоты.
+- [ ] Разрешения на чтение Алижона кори и на перевод Sahih International.
+- [ ] Письма для сброса пароля не отправляются.
+- [ ] iPad: оставить (тогда нужны проверка и скриншоты) или выпустить только для iPhone. Решить до первого выпуска: убрать iPad потом Apple не даёт.
