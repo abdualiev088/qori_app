@@ -122,3 +122,7 @@ From the My Method prototype (`~/method-proto`, `FLUTTER_PROMPT_33.md`), cut dow
 - **Left as they are:** the plan's −/+ stepper keeps its instant tint with no motion, because it's tapped many times in a row.
 - **Rejected:** Material ripple everywhere (it doesn't fit the glass look); a spinner replacing the whole label (the button stops saying what it's doing); a progress line along the edge; presses below 0.95 except the small nav icons (they look exaggerated).
 
+## 2026-12-07 · App icon from the HIFZ logo
+
+- **Chosen:** the icon is `assets/brand/hifz-logo.svg` (Hifdth with an open "HIFZ" book on emerald), rendered square and full-bleed, with no alpha, at 1024 px, then scaled to every iOS AppIcon and Android mipmap size. The SVG's own rounded-corner clip is dropped, because iOS rounds icons itself and App Store Connect rejects transparency. To regenerate, render the SVG without its `clip-path`, flatten it, and resize it (macOS `qlmanage` + `sips`; no package added).
+- **Not done yet:** an Android adaptive icon (separate foreground and background layers), and iOS dark/tinted variants.

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+<title id="title">HIFZ app logo</title>
+<desc id="desc">White companion with two eyes and an open HIFZ book, on an emerald gradient with a geometric patterned background and a smooth face.</desc>
+<defs>
+ <linearGradient id="emerald" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="1024" y2="1024"><stop stop-color="#25ef87"/><stop offset=".38" stop-color="#00bc69"/><stop offset="1" stop-color="#005b3e"/></linearGradient>
+ <radialGradient id="glow" cx=".12" cy=".02" r=".9"><stop stop-color="#53f5ab" stop-opacity=".22"/><stop offset="1" stop-color="#00a463" stop-opacity="0"/></radialGradient>
+ <clipPath id="icon-clip"><rect width="1024" height="1024" rx="242"/></clipPath>
+ <pattern id="geometry" width="180" height="180" patternUnits="userSpaceOnUse"><g fill="none" stroke="#80efb1" stroke-width="3.5" stroke-linejoin="round"><polygon points="90.000,0.000 114.492,30.872 153.640,26.360 149.128,65.508 180.000,90.000 149.128,114.492 153.640,153.640 114.492,149.128 90.000,180.000 65.508,149.128 26.360,153.640 30.872,114.492 0.000,90.000 30.872,65.508 26.360,26.360 65.508,30.872"/><path d="M0 0 38 0 90 52 142 0 180 0M0 180 38 180 90 128 142 180 180 180M0 0 0 38 52 90 0 142 0 180M180 0 180 38 128 90 180 142 180 180"/></g></pattern>
+ <mask id="background-only"><rect width="1024" height="1024" fill="white"/><path d="M220 520 A320 320 0 1 1 804 520 L856 650 512 790 168 650Z" fill="black"/></mask>
+</defs>
+<g clip-path="url(#icon-clip)">
+ <rect width="1024" height="1024" fill="url(#emerald)"/>
+ <rect width="1024" height="1024" fill="url(#glow)"/>
+ <rect width="1024" height="1024" fill="url(#geometry)" opacity=".21" mask="url(#background-only)"/>
+ <g id="companion" fill="#fff">
+  <path id="head-arch" d="M220 520 A320 320 0 1 1 804 520 L745 507 A256 256 0 1 0 279 507Z"/>
+  <rect id="left-eye" x="402" y="326" width="55" height="103" rx="27.5"/>
+  <rect id="right-eye" x="567" y="326" width="55" height="103" rx="27.5"/>
+  <path id="open-book" d="M170 551C228 498 400 498 512 602C624 498 796 498 854 551Q860 559 858 574L832 801Q830 825 807 824C692 797 601 830 512 888C423 830 332 797 217 824Q194 825 192 801L166 574Q164 559 170 551Z"/>
+ </g>
+ <!-- Letterforms are vector paths: no fonts or embedded bitmap images. -->
+ <g id="HIFZ" fill="url(#emerald)" stroke="url(#emerald)" stroke-width="9" stroke-linejoin="round">
+  <path id="H" d="M248 613H297V669H350V613H399V765H350V711H297V765H248Z"/>
+  <path id="I" d="M432 613H481V765H432Z"/>
+  <path id="F" d="M512 613H622V653H561V678H610V718H561V765H512Z"/>
+  <path id="Z" d="M655 613H775V650L709 725H777V765H650V728L716 653H655Z"/>
+ </g>
+</g>
+</svg>
