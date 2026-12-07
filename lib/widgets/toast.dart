@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 /// A dark pill floating above the bottom nav, with an optional Undo button.
 /// One at a time: a new toast replaces the one showing.
@@ -89,7 +90,7 @@ class _ToastView extends StatelessWidget {
                     ),
                     if (onUndo != null) ...[
                       const SizedBox(width: 12),
-                      TextButton(
+                      PressScale.passive(child: TextButton(
                         onPressed: onUndo,
                         style: TextButton.styleFrom(
                           foregroundColor: Colors.white,
@@ -100,7 +101,7 @@ class _ToastView extends StatelessWidget {
                           textStyle: HText.inter(size: 14, weight: FontWeight.w600, color: Colors.white),
                         ),
                         child: Text(context.l10n.undo),
-                      ),
+                      )),
                     ],
                   ],
                 ),

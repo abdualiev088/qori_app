@@ -7,6 +7,7 @@ import '../widgets/hifdth_card.dart';
 import '../widgets/hifdth_mood.dart';
 import '../widgets/toast.dart';
 import '../l10n/l10n.dart';
+import '../widgets/press_scale.dart';
 
 /// Shown when the account page opens without internet.
 
@@ -22,7 +23,9 @@ class AccountScreen extends StatefulWidget {
 }
 
 class _AccountScreenState extends State<AccountScreen> {
-  bool _busy = false;
+  /// The action waiting on the server, so its own row or button shows the spinner.
+  _Doing? _doing;
+  bool get _busy => _doing != null;
 
   /// Kept here so the page can still draw while it closes after logging out.
   late QoriUser _user = widget.api.user!;
@@ -69,12 +72,15 @@ class _AccountScreenState extends State<AccountScreen> {
 
   Future<void> _resetPassword() async {
     final email = _user.email;
-    if (email == null) return;
+    if (email == null || _busy) return;
+    setState(() => _doing = _Doing.reset);
     try {
       await widget.api.sendPasswordReset(email);
-      _toast(context.l10n.resetLinkSent(email));
+      if (mounted) _toast(context.l10n.resetLinkSent(email));
     } on ApiException catch (e) {
-      _toast(e.message);
+      if (mounted) _toast(e.message);
+    } finally {
+      if (mounted) setState(() => _doing = null);
     }
   }
 
@@ -90,7 +96,7 @@ class _AccountScreenState extends State<AccountScreen> {
       icon: Icons.logout_rounded,
     );
     if (!ok || !mounted) return;
-    setState(() => _busy = true);
+    setState(() => _doing = _Doing.logOut);
     await widget.api.signOut();
     if (mounted) Navigator.of(context).pop();
   }
@@ -103,13 +109,13 @@ class _AccountScreenState extends State<AccountScreen> {
       icon: Icons.delete_outline_rounded,
     );
     if (!ok || !mounted) return;
-    setState(() => _busy = true);
+    setState(() => _doing = _Doing.delete);
     try {
       await widget.api.deleteAccount();
       if (mounted) Navigator.of(context).pop();
     } on ApiException catch (e) {
       if (!mounted) return;
-      setState(() => _busy = false);
+      setState(() => _doing = null);
       _toast(e.message);
     }
   }
@@ -158,28 +164,29 @@ class _AccountScreenState extends State<AccountScreen> {
                     icon: Icons.lock_outline_rounded,
                     label: context.l10n.password,
                     value: context.l10n.sendResetLink,
-                    onTap: _resetPassword,
+                    loading: _doing == _Doing.reset,
+                    onTap: _busy ? null : _resetPassword,
                   ),
                 _Row(
                   icon: Icons.delete_outline_rounded,
                   label: context.l10n.deleteAccount,
                   danger: true,
+                  loading: _doing == _Doing.delete,
                   onTap: _busy ? null : _delete,
                 ),
               ]),
               const SizedBox(height: 28),
               PressableButton(
                 onPressed: _busy ? null : _logOut,
+                loading: _doing == _Doing.logOut,
                 background: Colors.white,
                 border: const Color(0xFFF0C9C9),
-                child: _busy
-                    ? const SizedBox.square(
-                        dimension: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Color(0xFFC03535)))
-                    : Row(mainAxisSize: MainAxisSize.min, children: [
-                        const Icon(Icons.logout_rounded, size: 21, color: Color(0xFFC03535)),
-                        const SizedBox(width: 10),
-                        Text(context.l10n.logOut, style: HText.button(color: const Color(0xFFC03535))),
-                      ]),
+                child: ButtonLabel(
+                  label: context.l10n.logOut,
+                  loading: _doing == _Doing.logOut,
+                  icon: const Icon(Icons.logout_rounded, size: 21, color: Color(0xFFC03535)),
+                  style: HText.button(color: const Color(0xFFC03535)),
+                ),
               ),
             ],
           ),
@@ -346,7 +353,7 @@ class _TextAction extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Semantics(
         button: true,
-        child: GestureDetector(
+        child: PressScale(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: SizedBox(
@@ -379,54 +386,54 @@ class _Section extends StatelessWidget {
       );
 }
 
-class _Row extends StatefulWidget {
-  const _Row({required this.icon, required this.label, this.value, this.onTap, this.danger = false});
+/// A 56 px list row: icon, label, value on the right, chevron. It tints while
+/// pressed, like an iOS list, and its content presses in; while [loading] a
+/// spinner takes the icon's place.
+class _Row extends StatelessWidget {
+  const _Row({required this.icon, required this.label, this.value, this.onTap, this.danger = false, this.loading = false});
   final IconData icon;
   final String label;
   final String? value;
   final VoidCallback? onTap;
   final bool danger;
-
-  @override
-  State<_Row> createState() => _RowState();
-}
-
-/// Rows tint while pressed, like an iOS list, instead of a Material ripple.
-class _RowState extends State<_Row> {
-  bool _down = false;
-
-  void _press(bool down) {
-    if (widget.onTap != null && _down != down) setState(() => _down = down);
-  }
+  final bool loading;
 
   @override
   Widget build(BuildContext context) {
-    final color = widget.danger ? const Color(0xFFC03535) : HColors.ink;
+    final color = danger ? const Color(0xFFC03535) : HColors.ink;
+    final iconColor = danger ? color : HColors.ink2;
     return Semantics(
-      button: widget.onTap != null,
-      child: GestureDetector(
+      button: onTap != null,
+      label: loading ? context.l10n.working(label) : null,
+      child: PressScale(
         behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => _press(true),
-        onTapUp: (_) => _press(false),
-        onTapCancel: () => _press(false),
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: Duration(milliseconds: _down ? 0 : 200),
-          color: _down ? const Color(0xFFF1F4F7) : Colors.white,
+        onTap: onTap,
+        scale: 0.98,
+        color: Colors.white,
+        pressedColor: const Color(0xFFF1F4F7),
+        child: Container(
           constraints: const BoxConstraints(minHeight: 56),
           padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           child: Row(children: [
-            Icon(widget.icon, size: 22, color: widget.danger ? color : HColors.ink2),
+            SizedBox.square(
+              dimension: 22,
+              child: AnimatedSwitcher(
+                duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 150),
+                child: loading
+                    ? LineSpinner(key: const ValueKey('spin'), size: 20, color: iconColor)
+                    : Icon(icon, key: const ValueKey('icon'), size: 22, color: iconColor),
+              ),
+            ),
             const SizedBox(width: 18),
-            Text(widget.label, style: HText.inter(size: 16, weight: FontWeight.w500, color: color)),
+            Text(label, style: HText.inter(size: 16, weight: FontWeight.w500, color: color)),
             const SizedBox(width: 12),
             Expanded(
-              child: Text(widget.value ?? '',
+              child: Text(value ?? '',
                   textAlign: TextAlign.right,
                   overflow: TextOverflow.ellipsis,
                   style: HText.inter(size: 15, color: HColors.inkMuted)),
             ),
-            if (widget.onTap != null && !widget.danger) ...[
+            if (onTap != null && !danger) ...[
               const SizedBox(width: 6),
               const Icon(Icons.chevron_right_rounded, size: 22, color: Color(0xFFB4BCC5)),
             ],
@@ -436,3 +443,6 @@ class _RowState extends State<_Row> {
     );
   }
 }
+
+/// What the account page is waiting on.
+enum _Doing { logOut, delete, reset }

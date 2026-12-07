@@ -14,6 +14,7 @@ import '../widgets/glass.dart';
 import '../widgets/method_explainer.dart' show SectionLabel;
 import 'account_screen.dart';
 import 'auth_screen.dart';
+import '../widgets/press_scale.dart';
 
 /// The version shown in About; keep in step with `version:` in pubspec.yaml.
 const appVersion = '1.0.0 (1)';
@@ -214,113 +215,110 @@ class _ProfileCard extends StatelessWidget {
     const line = ColoredBox(color: HColors.divider, child: SizedBox(width: 1, height: 40));
 
     return Semantics(
-      button: true,
+      container: true,
       label: [name, if (sub != null) sub].join(', '),
-      child: GestureDetector(
-        onTap: () => _open(context),
-        child: Container(
-          clipBehavior: Clip.antiAlias,
-          decoration: BoxDecoration(
-            color: HColors.surface,
-            borderRadius: BorderRadius.circular(HRadii.panel),
-            boxShadow: const [
-              BoxShadow(color: Color(0x0A14281E), offset: Offset(0, 1), blurRadius: 2),
-              BoxShadow(color: Color(0x1414281E), offset: Offset(0, 14), blurRadius: 30),
-            ],
-          ),
-          child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
-            // Banner, with the avatar hanging over its bottom edge.
-            SizedBox(
-              height: _banner + 8 + _avatar / 2,
-              child: Stack(clipBehavior: Clip.none, children: [
-                Positioned(
-                  left: 8,
-                  right: 8,
-                  top: 8,
-                  height: _banner,
-                  child: ClipRRect(
-                    borderRadius: BorderRadius.circular(HRadii.panel - 8),
-                    child: const CustomPaint(painter: _SkyPainter()),
-                  ),
-                ),
-                Positioned(
-                  top: 14,
-                  right: 14,
-                  child: _GlassPill(
-                    label: user == null ? l.signIn : l.editProfile,
-                    icon: user == null ? Icons.arrow_forward_rounded : Icons.edit_rounded,
-                    onTap: () => _open(context),
-                  ),
-                ),
-                Positioned(
-                  left: 16,
-                  top: 8 + _banner - _avatar / 2,
-                  child: Container(
-                    width: _avatar,
-                    height: _avatar,
-                    padding: const EdgeInsets.all(3),
-                    decoration: const BoxDecoration(
-                      color: HColors.surface,
-                      shape: BoxShape.circle,
-                      boxShadow: [BoxShadow(color: Color(0x1A14281E), offset: Offset(0, 4), blurRadius: 12)],
-                    ),
-                    child: Container(
-                      alignment: Alignment.center,
-                      decoration: const BoxDecoration(
-                        shape: BoxShape.circle,
-                        gradient: LinearGradient(
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                          colors: [Color(0xFFDDF5E8), Color(0xFFB8EBCF)],
-                        ),
-                      ),
-                      child: initial == null
-                          ? const Icon(Icons.person_outline_rounded, size: 26, color: HColors.accentDeep)
-                          : Text(initial,
-                              style: HText.inter(size: 22, weight: FontWeight.w700, color: HColors.accentDeep)),
-                    ),
-                  ),
-                ),
-                // How much of the Quran is memorized, beside the avatar.
-                Positioned(
-                  left: 16 + _avatar + 12,
-                  right: 16,
-                  bottom: 4,
-                  child: Semantics(
-                    label: l.ayahsOfQuran(ayahs, _totalAyahs),
-                    excludeSemantics: true,
-                    child: Row(children: [
-                      Text(l.quranWord, style: HText.inter(size: 12, color: HColors.inkMuted)),
-                      const SizedBox(width: 8),
-                      Expanded(child: _Ticks(value: share)),
-                    ]),
-                  ),
-                ),
-              ]),
-            ),
-            Padding(
-              padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
-              child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(name,
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                    style: HText.inter(size: 18, weight: FontWeight.w700, letterSpacing: -0.2)),
-                if (sub != null) ...[
-                  const SizedBox(height: 2),
-                  Text(sub, style: HText.inter(size: 13, height: 1.35, color: HColors.ink2)),
-                ],
-              ]),
-            ),
-            const ColoredBox(color: HColors.divider, child: SizedBox(height: 1)),
-            Row(children: [
-              stat(learned?.surahsLearned ?? 0, l.statSurahs),
-              line,
-              stat(plans?.lessonsLearned ?? 0, l.statLessons),
-              line,
-              stat(plans?.longestStreak(DateTime.now()) ?? 0, l.statBestStreak),
-            ]),
-          ]),
+      child: Container(
+        clipBehavior: Clip.antiAlias,
+        decoration: BoxDecoration(
+          color: HColors.surface,
+          borderRadius: BorderRadius.circular(HRadii.panel),
+          boxShadow: const [
+            BoxShadow(color: Color(0x0A14281E), offset: Offset(0, 1), blurRadius: 2),
+            BoxShadow(color: Color(0x1414281E), offset: Offset(0, 14), blurRadius: 30),
+          ],
         ),
+        child: Column(crossAxisAlignment: CrossAxisAlignment.stretch, children: [
+          // Banner, with the avatar hanging over its bottom edge.
+          SizedBox(
+            height: _banner + 8 + _avatar / 2,
+            child: Stack(clipBehavior: Clip.none, children: [
+              Positioned(
+                left: 8,
+                right: 8,
+                top: 8,
+                height: _banner,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(HRadii.panel - 8),
+                  child: const CustomPaint(painter: _SkyPainter()),
+                ),
+              ),
+              Positioned(
+                top: 14,
+                right: 14,
+                child: _GlassPill(
+                  label: user == null ? l.signIn : l.editProfile,
+                  icon: user == null ? Icons.arrow_forward_rounded : Icons.edit_rounded,
+                  onTap: () => _open(context),
+                ),
+              ),
+              Positioned(
+                left: 16,
+                top: 8 + _banner - _avatar / 2,
+                child: Container(
+                  width: _avatar,
+                  height: _avatar,
+                  padding: const EdgeInsets.all(3),
+                  decoration: const BoxDecoration(
+                    color: HColors.surface,
+                    shape: BoxShape.circle,
+                    boxShadow: [BoxShadow(color: Color(0x1A14281E), offset: Offset(0, 4), blurRadius: 12)],
+                  ),
+                  child: Container(
+                    alignment: Alignment.center,
+                    decoration: const BoxDecoration(
+                      shape: BoxShape.circle,
+                      gradient: LinearGradient(
+                        begin: Alignment.topLeft,
+                        end: Alignment.bottomRight,
+                        colors: [Color(0xFFDDF5E8), Color(0xFFB8EBCF)],
+                      ),
+                    ),
+                    child: initial == null
+                        ? const Icon(Icons.person_outline_rounded, size: 26, color: HColors.accentDeep)
+                        : Text(initial,
+                            style: HText.inter(size: 22, weight: FontWeight.w700, color: HColors.accentDeep)),
+                  ),
+                ),
+              ),
+              // How much of the Quran is memorized, beside the avatar.
+              Positioned(
+                left: 16 + _avatar + 12,
+                right: 16,
+                bottom: 4,
+                child: Semantics(
+                  label: l.ayahsOfQuran(ayahs, _totalAyahs),
+                  excludeSemantics: true,
+                  child: Row(children: [
+                    Text(l.quranWord, style: HText.inter(size: 12, color: HColors.inkMuted)),
+                    const SizedBox(width: 8),
+                    Expanded(child: _Ticks(value: share)),
+                  ]),
+                ),
+              ),
+            ]),
+          ),
+          Padding(
+            padding: const EdgeInsets.fromLTRB(18, 10, 18, 12),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Text(name,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: HText.inter(size: 18, weight: FontWeight.w700, letterSpacing: -0.2)),
+              if (sub != null) ...[
+                const SizedBox(height: 2),
+                Text(sub, style: HText.inter(size: 13, height: 1.35, color: HColors.ink2)),
+              ],
+            ]),
+          ),
+          const ColoredBox(color: HColors.divider, child: SizedBox(height: 1)),
+          Row(children: [
+            stat(learned?.surahsLearned ?? 0, l.statSurahs),
+            line,
+            stat(plans?.lessonsLearned ?? 0, l.statLessons),
+            line,
+            stat(plans?.longestStreak(DateTime.now()) ?? 0, l.statBestStreak),
+          ]),
+        ]),
       ),
     );
   }
@@ -338,7 +336,7 @@ class _GlassPill extends StatelessWidget {
         button: true,
         label: label,
         excludeSemantics: true,
-        child: GestureDetector(
+        child: PressScale(
           onTap: onTap,
           child: SizedBox(
             height: 32,
@@ -501,7 +499,7 @@ class _RepeatChip extends StatelessWidget {
       checked: selected,
       label: value == 0 ? l.repeatForever : l.repeatTimes(value),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: AnimatedContainer(
@@ -600,30 +598,20 @@ class _InfoRow extends StatelessWidget {
       );
 }
 
-/// A row that tints gray while pressed: instant on, 150 ms off, so taps feel answered.
-class _PressTint extends StatefulWidget {
+/// A row that tints gray while pressed (instant on, 200 ms off) while its
+/// content presses in to 0.98, so taps feel answered.
+class _PressTint extends StatelessWidget {
   const _PressTint({required this.onTap, required this.child});
   final VoidCallback onTap;
   final Widget child;
 
   @override
-  State<_PressTint> createState() => _PressTintState();
-}
-
-class _PressTintState extends State<_PressTint> {
-  bool _down = false;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
+  Widget build(BuildContext context) => PressScale(
         behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => setState(() => _down = true),
-        onTapUp: (_) => setState(() => _down = false),
-        onTapCancel: () => setState(() => _down = false),
-        onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: _down || MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 150),
-          color: _down ? HColors.bgTop : HColors.surface,
-          child: widget.child,
-        ),
+        onTap: onTap,
+        scale: 0.98,
+        color: HColors.surface,
+        pressedColor: HColors.bgTop,
+        child: child,
       );
 }

@@ -12,6 +12,7 @@ import '../widgets/icons.dart';
 import '../widgets/progress_indicators.dart';
 import '../widgets/star.dart';
 import '../l10n/l10n.dart';
+import '../widgets/press_scale.dart';
 
 /// The Player tab's first screen: every surah, grouped by juz, with search.
 /// Tapping a row opens the player at that row's first ayah ([onOpen]).
@@ -199,7 +200,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
               Text(context.l10n.searchTryHint,
                   textAlign: TextAlign.center, style: HText.inter(size: 14, color: HColors.ink2)),
               const SizedBox(height: 10),
-              TextButton(
+              PressScale.passive(child: TextButton(
                 onPressed: () => _search.clear(),
                 style: TextButton.styleFrom(
                   minimumSize: const Size(88, 44),
@@ -207,7 +208,7 @@ class _SurahListScreenState extends State<SurahListScreen> {
                   textStyle: HText.button(),
                 ),
                 child: Text(context.l10n.clearSearch),
-              ),
+              )),
             ]),
           ),
         ),
@@ -356,7 +357,7 @@ class _SearchField extends StatelessWidget {
             valueListenable: controller,
             builder: (context, value, _) => value.text.isEmpty
                 ? const SizedBox.shrink()
-                : IconButton(
+                : PressScale.passive(child: IconButton(
                     tooltip: context.l10n.clearSearch,
                     constraints: const BoxConstraints.tightFor(width: 44, height: 44),
                     onPressed: () {
@@ -364,7 +365,7 @@ class _SearchField extends StatelessWidget {
                       focus.requestFocus();
                     },
                     icon: const Icon(Icons.cancel_rounded, size: 20, color: Color(0xFFB4BCC5)),
-                  ),
+                  )),
           ),
           enabledBorder: border(const Color(0xFFE1E6EC)),
           focusedBorder: border(HColors.accent, 1.6),
@@ -432,7 +433,7 @@ class _JuzButton extends StatelessWidget {
       selected: current,
       label: memorized ? context.l10n.juzMemorized(juz) : context.l10n.juzN(juz),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Container(
@@ -543,7 +544,6 @@ class _SurahRow extends StatefulWidget {
 }
 
 class _SurahRowState extends State<_SurahRow> {
-  bool _down = false;
 
   @override
   Widget build(BuildContext context) {
@@ -558,15 +558,13 @@ class _SurahRowState extends State<_SurahRow> {
       label:
           '$s, $name, ${widget.subtitle}${done ? context.l10n.memorizedSuffix : inProgress ? context.l10n.ayahsMemorizedSuffix(widget.learned, total) : ''}',
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
         behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => setState(() => _down = true),
-        onTapUp: (_) => setState(() => _down = false),
-        onTapCancel: () => setState(() => _down = false),
         onTap: widget.onTap,
-        child: AnimatedContainer(
-          duration: Duration(milliseconds: _down ? 0 : 200),
-          color: _down ? const Color(0xFFF1F4F7) : Colors.white,
+        scale: 0.98,
+        color: Colors.white,
+        pressedColor: const Color(0xFFF1F4F7),
+        child: Container(
           constraints: const BoxConstraints(minHeight: 64),
           padding: const EdgeInsets.fromLTRB(14, 10, 16, 10),
           child: Row(children: [

@@ -115,3 +115,10 @@ From the My Method prototype (`~/method-proto`, `FLUTTER_PROMPT_33.md`), cut dow
 - **Why:** the bundle id belongs to the paid team, and an individual account can't add other developers for signing.
 - **Rejected:** keeping a different team as an uncommitted edit in project.pbxproj (easy to commit by mistake, conflicts on every pull).
 
+## 2026-11-27 · One press animation and one loader for every button
+
+- **Chosen:** a shared `PressScale` (`lib/widgets/press_scale.dart`) on every tappable thing. Buttons shrink to 0.96 while pressed (the big auth buttons 0.97; large areas such as the mini player and the sign-in art 0.98; nav tabs 0.92) over 150 ms ease-out, and spring back the same way. A quick tap still shows the press for 100 ms, which is why the sign-in buttons used to look dead. List rows (Settings, account, surah list, ayahs, today's tasks) tint edge to edge while only their content presses in to 0.98, so a row never pulls away from its card. Material buttons get it through `PressScale.passive`. Nothing moves with Reduce Motion.
+- **Loader:** iOS-style rotating lines (`LineSpinner`, Flutter's `CupertinoActivityIndicator`, no new package). Every button that waits on the server shows it in front of its label, in place of its icon: Continue, Sign in, Create account, Apple, Google, "Forgot password?", Save name, Log out, and the reset-password and delete rows. Only the button that was tapped spins, the label stays, taps are ignored meanwhile, and the colors don't change. The player's loading view uses the same spinner.
+- **Left as they are:** the plan's −/+ stepper keeps its instant tint with no motion, because it's tapped many times in a row.
+- **Rejected:** Material ripple everywhere (it doesn't fit the glass look); a spinner replacing the whole label (the button stops saying what it's doing); a progress line along the edge; presses below 0.95 except the small nav icons (they look exaggerated).
+

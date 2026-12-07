@@ -27,6 +27,7 @@ import '../widgets/toast.dart';
 import 'account_screen.dart';
 import 'auth_screen.dart';
 import '../l10n/l10n.dart';
+import '../widgets/press_scale.dart';
 
 
 
@@ -509,7 +510,7 @@ class _FlyingHifdth extends StatelessWidget {
         label: context.l10n.hifdth,
         hint: talking ? context.l10n.hideMessage : context.l10n.talkToHifdth,
         excludeSemantics: true,
-        child: GestureDetector(
+        child: PressScale(
           onTap: onTap,
           behavior: HitTestBehavior.opaque,
           child: LayoutBuilder(
@@ -1003,7 +1004,7 @@ class _PlanCard extends StatelessWidget {
               button: true,
               label: context.l10n.changePlan,
               excludeSemantics: true,
-              child: GestureDetector(
+              child: PressScale(
                 behavior: HitTestBehavior.opaque,
                 onTap: onChange,
                 child: SizedBox.square(

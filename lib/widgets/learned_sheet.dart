@@ -13,6 +13,7 @@ import 'quran_progress_card.dart' show PercentRing;
 import 'star.dart';
 import 'toast.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 const _tabular = [FontFeature.tabularFigures()];
 const _discardRed = Color(0xFFA23B26);
@@ -263,12 +264,12 @@ class _LearnedSheetState extends State<_LearnedSheet> {
           const ColoredBox(color: HColors.divider, child: SizedBox(height: 1)),
           Padding(
             padding: EdgeInsets.fromLTRB(16, 12, 16, 12 + MediaQuery.paddingOf(context).bottom),
-            child: FilledButton(
+            child: PressScale.passive(child: FilledButton(
               focusNode: _doneFocus,
               onPressed: _attemptClose,
               style: _primaryButton,
               child: Text(context.l10n.done),
-            ),
+            )),
           ),
         ],
       ),
@@ -302,8 +303,11 @@ class _WholeSurahRow extends StatelessWidget {
         color: HColors.bgTop,
         borderRadius: BorderRadius.circular(16),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: PressScale(
+          behavior: HitTestBehavior.opaque,
           onTap: () => onChanged(!on),
+          scale: 0.98,
+          pressedColor: HColors.divider,
           child: ConstrainedBox(
             constraints: const BoxConstraints(minHeight: 56),
             child: Padding(
@@ -749,12 +753,12 @@ class _SaveDialog extends StatelessWidget {
                       style: HText.inter(size: 14, height: 1.45, color: HColors.ink2).copyWith(fontFeatures: _tabular),
                     ),
                     const SizedBox(height: 20),
-                    FilledButton(
+                    PressScale.passive(child: FilledButton(
                       autofocus: true,
                       onPressed: () => Navigator.of(context).pop(_Choice.save),
                       style: _primaryButton,
                       child: Text(context.l10n.saveChanges),
-                    ),
+                    )),
                     const SizedBox(height: 8),
                     OutlinedButton(
                       onPressed: () => Navigator.of(context).pop(_Choice.keep),
@@ -768,7 +772,7 @@ class _SaveDialog extends StatelessWidget {
                       child: Text(context.l10n.keepEditing),
                     ),
                     const SizedBox(height: 8),
-                    TextButton(
+                    PressScale.passive(child: TextButton(
                       onPressed: () => Navigator.of(context).pop(_Choice.discard),
                       style: TextButton.styleFrom(
                         foregroundColor: _discardRed,
@@ -776,7 +780,7 @@ class _SaveDialog extends StatelessWidget {
                         textStyle: HText.inter(size: 14, weight: FontWeight.w600, color: _discardRed),
                       ),
                       child: Text(context.l10n.discardChanges),
-                    ),
+                    )),
                   ],
                 ),
               ),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 /// What the "33 repetitions" method is, for the explainer and "How it works".
 /// The words come from the app's language; only the numbers live here.
@@ -186,7 +187,8 @@ class _StepPlayerState extends State<StepPlayer> {
                   selected: i == _step,
                   label: context.l10n.stepNOfM(i + 1, _count),
                   excludeSemantics: true,
-                  child: GestureDetector(
+                  child: PressScale(
+                    scale: 0.9,
                     behavior: HitTestBehavior.opaque,
                     onTap: () => _go(i),
                     child: SizedBox(
@@ -237,7 +239,7 @@ class _SquareButton extends StatelessWidget {
         enabled: onTap != null,
         label: label,
         excludeSemantics: true,
-        child: GestureDetector(
+        child: PressScale(
           onTap: onTap,
           child: Container(
             width: 44,

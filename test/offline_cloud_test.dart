@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:qori_app/data/auth_api.dart';
 import 'package:qori_app/data/learned_store.dart';
 import 'package:qori_app/screens/home_screen.dart';
+import 'package:qori_app/widgets/press_scale.dart';
 import 'package:qori_app/theme/tokens.dart';
 import 'package:qori_app/widgets/hifdth_card.dart';
 import 'package:qori_app/widgets/quran_progress_card.dart';
@@ -42,7 +43,12 @@ void main() {
     // It keeps gently pulsing while offline.
     double cloudScale() => tester
         .widget<ScaleTransition>(
-            find.ancestor(of: find.byIcon(Icons.cloud_off_rounded), matching: find.byType(ScaleTransition)).first)
+            // The pulse sits around the button, outside its press shrink.
+            find
+                .ancestor(
+                    of: find.ancestor(of: find.byIcon(Icons.cloud_off_rounded), matching: find.byType(PressScale)).first,
+                    matching: find.byType(ScaleTransition))
+                .first)
         .scale
         .value;
     final before = cloudScale();

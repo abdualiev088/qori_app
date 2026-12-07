@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../theme/tokens.dart';
 import 'icons.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 /// A row of equal segments, each filled 0–1. Used for today's sessions (6 px)
 /// and the player's per-repetition progress (4 px).
@@ -278,7 +279,8 @@ class _TaskRow extends StatelessWidget {
       label:
           '${s.time == null ? '' : '${s.time}. '}${s.title}. ${s.missed ? '${context.l10n.legendMissed}. ' : ''}${s.subtitle}',
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
+        scale: 0.98,
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Padding(

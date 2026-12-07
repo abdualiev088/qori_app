@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
 import 'glass.dart';
+import 'press_scale.dart';
 
 /// A blue glass speech bubble that fades and scales in from its [origin]
 /// corner while [visible], and types its words in each time it appears.
@@ -165,7 +166,8 @@ class _SpeechBubbleState extends State<_SpeechBubble> with SingleTickerProviderS
       label: body == null ? widget.title : '${widget.title} $body',
       hint: widget.hint,
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
+        scale: 0.97,
         onTap: widget.onTap,
         child: Container(
           constraints: BoxConstraints(maxWidth: widget.maxWidth),

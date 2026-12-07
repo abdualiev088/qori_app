@@ -78,7 +78,12 @@ void main() {
     expect(find.text('A'), findsOneWidget); // the initial
     expect(find.text('Edit'), findsOneWidget);
 
-    await tester.tap(find.text('Aziz'));
+    await tester.tap(find.text('Aziz')); // the card itself does nothing
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 600));
+    expect(find.text('ACCOUNT SETTINGS'), findsNothing);
+
+    await tester.tap(find.text('Edit'));
     await tester.pump();
     await tester.pump(const Duration(milliseconds: 600));
     expect(find.text('ACCOUNT SETTINGS'), findsOneWidget); // the account page

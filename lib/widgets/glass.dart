@@ -6,6 +6,7 @@ import 'package:flutter/services.dart';
 import '../theme/tokens.dart';
 import 'icons.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 /// Blur plus a 180% saturation boost, like `backdrop-filter: blur() saturate(180%)`.
 ui.ImageFilter glassFilter(double blur) {
@@ -135,7 +136,7 @@ class GlassCircleButton extends StatelessWidget {
     return Semantics(
       button: true,
       label: label,
-      child: GestureDetector(
+      child: PressScale(
         onTap: onTap,
         child: SizedBox.square(
           dimension: 46,
@@ -375,7 +376,8 @@ class _NavItem extends StatelessWidget {
       selected: active,
       label: label,
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
+        scale: 0.92,
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         child: Column(

@@ -6,6 +6,7 @@ import 'hifdth_card.dart';
 import 'hifdth_mood.dart';
 import 'speech_bubble.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 /// Home's Quran progress card for someone who isn't signed in: a faded,
 /// locked grid, the guide asking them to sign in, and the two buttons.
@@ -54,7 +55,8 @@ class SignedOutCard extends StatelessWidget {
           button: true,
           label: bubbleText,
           excludeSemantics: true,
-          child: GestureDetector(
+          child: PressScale(
+            scale: 0.98,
             behavior: HitTestBehavior.opaque,
             onTap: onSignIn,
             child: SizedBox(

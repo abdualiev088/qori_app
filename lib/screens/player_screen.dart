@@ -15,6 +15,7 @@ import '../widgets/progress_indicators.dart';
 import '../widgets/ribbed_glass.dart';
 import '../widgets/star.dart';
 import '../l10n/l10n.dart';
+import '../widgets/press_scale.dart';
 
 class PlayerScreen extends StatefulWidget {
   const PlayerScreen({super.key, required this.controller, required this.bottomInset, this.viewing, this.onBack});
@@ -328,7 +329,7 @@ class _Header extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final count = c.selected.length;
-    Widget textButton(String label, VoidCallback onTap) => TextButton(
+    Widget textButton(String label, VoidCallback onTap) => PressScale.passive(child: TextButton(
           onPressed: onTap,
           style: TextButton.styleFrom(
             minimumSize: const Size(44, 44),
@@ -338,7 +339,7 @@ class _Header extends StatelessWidget {
             textStyle: HText.inter(size: 14, weight: FontWeight.w600),
           ),
           child: Text(label),
-        );
+        ));
 
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -415,7 +416,7 @@ class _SelectPill extends StatelessWidget {
           ? context.l10n.doneSelecting
           : (count > 0 ? context.l10n.selectedAyatChange(count) : context.l10n.selectAyat),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
         onTap: () => c.setSelecting(!on),
         child: Padding(
           padding: const EdgeInsets.symmetric(vertical: 2), // 40 px pill, 44 px target
@@ -570,10 +571,7 @@ class _ListState extends StatelessWidget {
       return Center(
         child: Semantics(
           label: context.l10n.loadingName(name),
-          child: const SizedBox.square(
-            dimension: 28,
-            child: CircularProgressIndicator(strokeWidth: 2.4, color: HColors.accent),
-          ),
+          child: const LineSpinner(size: 28, color: HColors.ink2),
         ),
       );
     }
@@ -586,7 +584,7 @@ class _ListState extends StatelessWidget {
           Text(context.l10n.checkUpToDate,
               textAlign: TextAlign.center, style: HText.inter(size: 14, color: HColors.ink2)),
           const SizedBox(height: 12),
-          TextButton(
+          PressScale.passive(child: TextButton(
             onPressed: onRetry,
             style: TextButton.styleFrom(
               minimumSize: const Size(88, 44),
@@ -594,7 +592,7 @@ class _ListState extends StatelessWidget {
               textStyle: HText.button(),
             ),
             child: Text(context.l10n.tryAgain),
-          ),
+          )),
         ]),
       ),
     );
@@ -637,10 +635,11 @@ class _RowSurface extends StatelessWidget {
           side: current ? const BorderSide(color: HColors.mintRing) : BorderSide.none,
         ),
         clipBehavior: Clip.antiAlias,
-        child: InkWell(
+        child: PressScale(
+          behavior: HitTestBehavior.opaque,
           onTap: onTap,
-          splashFactory: NoSplash.splashFactory,
-          highlightColor: HColors.mintWash.withValues(alpha: 0.6),
+          scale: 0.98,
+          pressedColor: HColors.mintWash.withValues(alpha: 0.6),
           child: Padding(padding: padding, child: child),
         ),
       ),
@@ -944,7 +943,7 @@ class _Transport extends StatelessWidget {
           enabled: enabled,
           label: label,
           excludeSemantics: true,
-          child: GestureDetector(
+          child: PressScale(
             behavior: HitTestBehavior.opaque,
             onTap: enabled ? onTap : null,
             child: SizedBox.square(
@@ -964,7 +963,7 @@ class _Transport extends StatelessWidget {
           enabled: c.hasAudio,
           label: c.playing ? context.l10n.pause : context.l10n.play,
           excludeSemantics: true,
-          child: GestureDetector(
+          child: PressScale(
             onTap: c.hasAudio ? c.toggle : null,
             child: AnimatedOpacity(
               opacity: c.hasAudio ? 1 : 0.35,
@@ -1081,7 +1080,8 @@ class _AutoSwitch extends StatelessWidget {
       toggled: on,
       label: c.autoLabel,
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
+        scale: 0.97,
         behavior: HitTestBehavior.opaque,
         onTap: c.toggleAuto,
         child: ConstrainedBox(
@@ -1137,7 +1137,7 @@ class _RepeatChip extends StatelessWidget {
       selected: on,
       label: value == 0 ? context.l10n.repeatForever : context.l10n.repeatTimes(value),
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
         behavior: HitTestBehavior.opaque,
         onTap: onTap,
         // The chip looks 30 px tall; the padding makes the target 44 px.

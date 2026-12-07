@@ -8,6 +8,7 @@ import 'icons.dart';
 import 'ribbed_glass.dart';
 import 'star.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 /// The bar above the nav while a surah is active and the player is closed:
 /// the surah, where playback is, play/pause and ×. Tapping the left side
@@ -97,7 +98,8 @@ class _MiniPlayerState extends State<MiniPlayer> {
                     button: true,
                     label: context.l10n.openPlayerLabel(name, _summary),
                     excludeSemantics: true,
-                    child: GestureDetector(
+                    child: PressScale(
+                      scale: 0.98,
                       behavior: HitTestBehavior.opaque,
                       onTap: widget.onOpen,
                       child: Padding(
@@ -155,7 +157,7 @@ class _MiniPlayerState extends State<MiniPlayer> {
                   button: true,
                   label: context.l10n.stopAndClose(name),
                   excludeSemantics: true,
-                  child: GestureDetector(
+                  child: PressScale(
                     behavior: HitTestBehavior.opaque,
                     onTap: widget.onClose,
                     child: SizedBox.square(
@@ -201,7 +203,7 @@ class _PlayPause extends StatelessWidget {
       enabled: enabled,
       label: c.playing ? context.l10n.pause : context.l10n.play,
       excludeSemantics: true,
-      child: GestureDetector(
+      child: PressScale(
         behavior: HitTestBehavior.opaque,
         onTap: enabled ? c.toggle : null,
         child: SizedBox.square(

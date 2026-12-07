@@ -8,6 +8,7 @@ import 'glass.dart';
 import 'hifdth_card.dart';
 import 'hifdth_mood.dart';
 import '../l10n/l10n.dart';
+import 'press_scale.dart';
 
 /// Page background with the soft mint glow at the top, like the mockup.
 class AuthBackground extends StatelessWidget {
@@ -50,7 +51,7 @@ class GlassBackButton extends StatelessWidget {
   Widget build(BuildContext context) => Semantics(
         button: true,
         label: context.l10n.back,
-        child: GestureDetector(
+        child: PressScale(
           onTap: onTap,
           child: SizedBox.square(
             dimension: 46,
@@ -123,8 +124,10 @@ class GoogleLogo extends StatelessWidget {
       );
 }
 
-/// A full-width button that shrinks slightly while pressed.
-class PressableButton extends StatefulWidget {
+/// A full-width button (52 px, 48 px compact; 18 px corners) that shrinks to
+/// 0.97 while pressed. While [loading] it ignores taps but keeps its colors,
+/// since the spinner inside already says it's busy.
+class PressableButton extends StatelessWidget {
   const PressableButton({
     super.key,
     required this.onPressed,
@@ -136,6 +139,7 @@ class PressableButton extends StatefulWidget {
     this.height = PressableButton.fullHeight,
     this.semanticLabel,
     this.disabledBackground,
+    this.loading = false,
   });
 
   /// Full-width buttons, and compact ones (two side by side, or inside a card).
@@ -150,57 +154,45 @@ class PressableButton extends StatefulWidget {
   final List<BoxShadow> shadows;
   final double height;
   final String? semanticLabel;
+  final bool loading;
 
   /// A flat fill while disabled, in place of dimming the whole button.
   final Color? disabledBackground;
 
   @override
-  State<PressableButton> createState() => _PressableButtonState();
-}
-
-class _PressableButtonState extends State<PressableButton> {
-  bool _down = false;
-
-  @override
   Widget build(BuildContext context) {
-    final enabled = widget.onPressed != null;
+    final enabled = onPressed != null || loading;
     return Semantics(
       button: true,
       enabled: enabled,
-      label: widget.semanticLabel,
-      child: GestureDetector(
-        onTapDown: enabled ? (_) => setState(() => _down = true) : null,
-        onTapUp: enabled ? (_) => setState(() => _down = false) : null,
-        onTapCancel: () => setState(() => _down = false),
-        onTap: widget.onPressed,
-        child: AnimatedScale(
-          scale: _down ? 0.97 : 1,
-          duration: const Duration(milliseconds: 120),
-          curve: Curves.easeOut,
-          child: AnimatedOpacity(
-            opacity: enabled || widget.disabledBackground != null ? 1 : 0.6,
-            duration: const Duration(milliseconds: 150),
-            // Between enabled and disabled the fill cross-fades rather than snapping.
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 200),
-              curve: Curves.easeOut,
-              height: widget.height,
-              decoration: !enabled && widget.disabledBackground != null
-                  ? BoxDecoration(
-                      color: widget.disabledBackground,
-                      borderRadius: BorderRadius.circular(18),
-                      boxShadow: [for (final s in widget.shadows) s.copyWith(color: s.color.withValues(alpha: 0))],
-                    )
-                  : BoxDecoration(
-                      color: widget.gradient == null ? widget.background : null,
-                      gradient: widget.gradient,
-                      borderRadius: BorderRadius.circular(18),
-                      border: widget.border == null ? null : Border.all(color: widget.border!),
-                      boxShadow: widget.shadows,
-                    ),
-              alignment: Alignment.center,
-              child: widget.child,
-            ),
+      label: semanticLabel,
+      child: PressScale(
+        onTap: loading ? null : onPressed,
+        scale: 0.97,
+        child: AnimatedOpacity(
+          opacity: enabled || disabledBackground != null ? 1 : 0.6,
+          duration: const Duration(milliseconds: 150),
+          // Between enabled and disabled the fill cross-fades rather than snapping.
+          child: AnimatedContainer(
+            duration: const Duration(milliseconds: 200),
+            curve: Curves.easeOut,
+            height: height,
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            decoration: !enabled && disabledBackground != null
+                ? BoxDecoration(
+                    color: disabledBackground,
+                    borderRadius: BorderRadius.circular(18),
+                    boxShadow: [for (final s in shadows) s.copyWith(color: s.color.withValues(alpha: 0))],
+                  )
+                : BoxDecoration(
+                    color: gradient == null ? background : null,
+                    gradient: gradient,
+                    borderRadius: BorderRadius.circular(18),
+                    border: border == null ? null : Border.all(color: border!),
+                    boxShadow: shadows,
+                  ),
+            alignment: Alignment.center,
+            child: child,
           ),
         ),
       ),
@@ -208,87 +200,94 @@ class _PressableButtonState extends State<PressableButton> {
   }
 }
 
+/// "Continue with Apple": black, the Apple logo in front; the logo turns into
+/// a spinner while [loading].
 class AppleButton extends StatelessWidget {
-  const AppleButton({super.key, required this.label, required this.onPressed});
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => PressableButton(
-        onPressed: onPressed,
-        background: Colors.black,
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const Icon(Icons.apple, color: Colors.white, size: 22),
-          const SizedBox(width: 10),
-          Flexible(
-            child: Text(label, overflow: TextOverflow.ellipsis, style: HText.button(color: Colors.white)),
-          ),
-        ]),
-      );
-}
-
-class GoogleButton extends StatelessWidget {
-  const GoogleButton({super.key, required this.label, required this.onPressed});
-  final String label;
-  final VoidCallback onPressed;
-
-  @override
-  Widget build(BuildContext context) => PressableButton(
-        onPressed: onPressed,
-        background: Colors.white,
-        border: const Color(0xFFE1E6EC),
-        child: Row(mainAxisSize: MainAxisSize.min, children: [
-          const GoogleLogo(size: 18),
-          const SizedBox(width: 10),
-          Flexible(
-            child: Text(label, overflow: TextOverflow.ellipsis, style: HText.button()),
-          ),
-        ]),
-      );
-}
-
-/// The green primary action, with a spinner while [loading].
-class PrimaryButton extends StatelessWidget {
-  const PrimaryButton(
-      {super.key, required this.label, required this.onPressed, this.loading = false, this.compact = false});
+  const AppleButton({super.key, required this.label, required this.onPressed, this.loading = false});
   final String label;
   final VoidCallback? onPressed;
   final bool loading;
+
+  @override
+  Widget build(BuildContext context) => PressableButton(
+        onPressed: onPressed,
+        loading: loading,
+        background: Colors.black,
+        semanticLabel: loading ? context.l10n.working(label) : null,
+        child: ButtonLabel(
+          label: label,
+          loading: loading,
+          icon: const Icon(Icons.apple, color: Colors.white, size: 22),
+          style: HText.button(color: Colors.white),
+        ),
+      );
+}
+
+/// "Continue with Google": white with a hairline border, the Google logo in
+/// front; the logo turns into a spinner while [loading].
+class GoogleButton extends StatelessWidget {
+  const GoogleButton({super.key, required this.label, required this.onPressed, this.loading = false});
+  final String label;
+  final VoidCallback? onPressed;
+  final bool loading;
+
+  @override
+  Widget build(BuildContext context) => PressableButton(
+        onPressed: onPressed,
+        loading: loading,
+        background: Colors.white,
+        border: const Color(0xFFE1E6EC),
+        semanticLabel: loading ? context.l10n.working(label) : null,
+        child: ButtonLabel(
+          label: label,
+          loading: loading,
+          icon: const GoogleLogo(size: 18),
+          style: HText.button(),
+          spinnerColor: HColors.ink2,
+        ),
+      );
+}
+
+/// The green primary action. While [loading] a spinner sits in front of the
+/// label and taps are ignored; the label and the green stay.
+class PrimaryButton extends StatelessWidget {
+  const PrimaryButton(
+      {super.key, required this.label, required this.onPressed, this.loading = false, this.compact = false, this.icon});
+  final String label;
+  final VoidCallback? onPressed;
+  final bool loading;
+
+  /// An optional leading icon; the spinner takes its place while loading.
+  final IconData? icon;
 
   /// Smaller, for two buttons side by side or a button inside a card.
   final bool compact;
 
   @override
-  Widget build(BuildContext context) => PressableButton(
-        onPressed: loading ? null : onPressed,
-        height: compact ? PressableButton.compactHeight : PressableButton.fullHeight,
-        background: HColors.accent,
-        semanticLabel: loading ? context.l10n.working(label) : null,
-        // Disabled reads as gray, not as a paler green that still looks tappable.
-        disabledBackground: loading ? null : HColors.track,
-        gradient: const LinearGradient(
-          begin: Alignment.topCenter,
-          end: Alignment.bottomCenter,
-          colors: [Color(0xFF2CC774), Color(0xFF169A55)],
-        ),
-        shadows: const [BoxShadow(color: Color(0x4022B567), offset: Offset(0, 10), blurRadius: 24)],
-        child: AnimatedSwitcher(
-          duration: const Duration(milliseconds: 150),
-          child: loading
-              ? const SizedBox.square(
-                  key: ValueKey('spin'),
-                  dimension: 22,
-                  child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white),
-                )
-              : AnimatedDefaultTextStyle(
-                  key: ValueKey(label),
-                  duration: const Duration(milliseconds: 200),
-                  curve: Curves.easeOut,
-                  style: HText.button(color: onPressed == null ? HColors.inkMuted : Colors.white, compact: compact),
-                  child: Text(label),
-                ),
-        ),
-      );
+  Widget build(BuildContext context) {
+    final color = onPressed == null && !loading ? HColors.inkMuted : Colors.white;
+    return PressableButton(
+      onPressed: onPressed,
+      loading: loading,
+      height: compact ? PressableButton.compactHeight : PressableButton.fullHeight,
+      background: HColors.accent,
+      semanticLabel: loading ? context.l10n.working(label) : null,
+      // Disabled reads as gray, not as a paler green that still looks tappable.
+      disabledBackground: HColors.track,
+      gradient: const LinearGradient(
+        begin: Alignment.topCenter,
+        end: Alignment.bottomCenter,
+        colors: [Color(0xFF2CC774), Color(0xFF169A55)],
+      ),
+      shadows: const [BoxShadow(color: Color(0x4022B567), offset: Offset(0, 10), blurRadius: 24)],
+      child: ButtonLabel(
+        label: label,
+        loading: loading,
+        icon: icon == null ? null : Icon(icon, size: 20, color: color),
+        style: HText.button(color: color, compact: compact),
+      ),
+    );
+  }
 }
 
 /// "or with email" divider.
@@ -391,12 +390,12 @@ class _AuthFieldState extends State<AuthField> {
           contentPadding: const EdgeInsets.symmetric(vertical: 17),
           prefixIcon: Icon(widget.icon, size: 20, color: error != null ? const Color(0xFFD14343) : HColors.inkMuted),
           suffixIcon: widget.password
-              ? IconButton(
+              ? PressScale.passive(child: IconButton(
                   tooltip: _obscured ? context.l10n.showPassword : context.l10n.hidePassword,
                   onPressed: () => setState(() => _obscured = !_obscured),
                   icon: Icon(_obscured ? Icons.visibility_outlined : Icons.visibility_off_outlined,
                       size: 21, color: HColors.ink2),
-                )
+                ))
               : null,
           enabledBorder: border(error != null ? const Color(0xFFE59A9A) : const Color(0xFFE1E6EC)),
           focusedBorder: border(error != null ? const Color(0xFFD14343) : HColors.accent, 1.6),

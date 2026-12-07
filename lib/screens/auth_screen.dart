@@ -5,6 +5,7 @@ import '../theme/tokens.dart';
 import '../widgets/auth_widgets.dart';
 import 'account_screen.dart';
 import '../l10n/l10n.dart';
+import '../widgets/press_scale.dart';
 
 enum _Step { email, password, create }
 
@@ -30,7 +31,10 @@ class _AuthScreenState extends State<AuthScreen> {
   final _password = TextEditingController();
   final _passwordFocus = FocusNode();
   bool _tried = false;
-  bool _loading = false;
+  /// Which button is waiting on the server ('continue', 'submit', 'apple',
+  /// 'google', 'forgot'), so only that one shows the spinner.
+  _Busy? _busy;
+  bool get _loading => _busy != null;
 
   /// What the server rejected, shown under that field until the user types again.
   ({String field, String message})? _server;
@@ -50,9 +54,9 @@ class _AuthScreenState extends State<AuthScreen> {
   /// Runs a server call with the spinner on. A rejected field gets its message
   /// next to it; anything else (offline, server down) shows a snackbar.
   /// Returns whether the call succeeded.
-  Future<bool> _call(Future<void> Function() call) async {
+  Future<bool> _call(_Busy which, Future<void> Function() call) async {
     setState(() {
-      _loading = true;
+      _busy = which;
       _server = null;
     });
     try {
@@ -77,7 +81,7 @@ class _AuthScreenState extends State<AuthScreen> {
       if (mounted) _snack(context.l10n.somethingWrong);
       return false;
     } finally {
-      if (mounted) setState(() => _loading = false);
+      if (mounted) setState(() => _busy = null);
     }
   }
 
@@ -90,7 +94,7 @@ class _AuthScreenState extends State<AuthScreen> {
     setState(() => _tried = true);
     if (_emailError != null) return;
     late bool exists;
-    if (!await _call(() async => exists = await widget.api.accountExists(_email.text.trim())) || !mounted) return;
+    if (!await _call(_Busy.next, () async => exists = await widget.api.accountExists(_email.text.trim())) || !mounted) return;
     setState(() {
       _tried = false;
       _step = exists ? _Step.password : _Step.create;
@@ -103,15 +107,15 @@ class _AuthScreenState extends State<AuthScreen> {
     if (_passwordError != null || (_step == _Step.create && _nameError != null)) return;
     FocusScope.of(context).unfocus();
     final email = _email.text.trim();
-    final ok = await _call(() => _step == _Step.create
+    final ok = await _call(_Busy.next, () => _step == _Step.create
         ? widget.api.createAccount(name: _name.text.trim(), email: email, password: _password.text)
         : widget.api.signIn(email: email, password: _password.text));
     if (ok && mounted) _signedIn();
   }
 
-  Future<void> _social(Future<void> Function() call) async {
+  Future<void> _social(_Busy which, Future<void> Function() call) async {
     if (_loading) return;
-    if (await _call(call) && mounted) _signedIn();
+    if (await _call(which, call) && mounted) _signedIn();
   }
 
   void _signedIn() {
@@ -126,7 +130,7 @@ class _AuthScreenState extends State<AuthScreen> {
   Future<void> _forgot() async {
     if (_loading) return;
     final email = _email.text.trim();
-    if (await _call(() => widget.api.sendPasswordReset(email)) && mounted) _snack(context.l10n.resetLinkSent(email));
+    if (await _call(_Busy.forgot, () => widget.api.sendPasswordReset(email)) && mounted) _snack(context.l10n.resetLinkSent(email));
   }
 
   void _back() => setState(() {
@@ -160,11 +164,11 @@ class _AuthScreenState extends State<AuthScreen> {
             child: Text(_email.text.trim(),
                 overflow: TextOverflow.ellipsis, style: HText.inter(size: 16, weight: FontWeight.w500)),
           ),
-          TextButton(
+          PressScale.passive(child: TextButton(
             onPressed: _back,
             style: TextButton.styleFrom(foregroundColor: HColors.accentDeep, minimumSize: const Size(44, 40)),
             child: Text(context.l10n.change, style: HText.inter(size: 14, weight: FontWeight.w600, color: HColors.accentDeep)),
-          ),
+          )),
         ]),
       );
 
@@ -184,13 +188,19 @@ class _AuthScreenState extends State<AuthScreen> {
           ),
         ),
         const SizedBox(height: 20),
-        PrimaryButton(label: context.l10n.continueLabel, loading: _loading, onPressed: _continue),
+        PrimaryButton(label: context.l10n.continueLabel, loading: _busy == _Busy.next, onPressed: _continue),
         const SizedBox(height: 28),
         OrDivider(text: context.l10n.orWord),
         const SizedBox(height: 20),
-        AppleButton(label: context.l10n.continueApple, onPressed: () => _social(widget.api.signInWithApple)),
+        AppleButton(
+            label: context.l10n.continueApple,
+            loading: _busy == _Busy.apple,
+            onPressed: () => _social(_Busy.apple, widget.api.signInWithApple)),
         const SizedBox(height: 12),
-        GoogleButton(label: context.l10n.continueGoogle, onPressed: () => _social(widget.api.signInWithGoogle)),
+        GoogleButton(
+            label: context.l10n.continueGoogle,
+            loading: _busy == _Busy.google,
+            onPressed: () => _social(_Busy.google, widget.api.signInWithGoogle)),
       ]);
 
   Widget _passwordStep() {
@@ -230,18 +240,22 @@ class _AuthScreenState extends State<AuthScreen> {
           onSubmitted: (_) => _submit(),
           trailingLabel: create
               ? null
-              : GestureDetector(
+              : PressScale(
                   onTap: _forgot,
                   child: Padding(
                     padding: const EdgeInsets.symmetric(vertical: 4),
-                    child: Text(context.l10n.forgotPassword,
-                        style: HText.inter(size: 14, weight: FontWeight.w600, color: HColors.accentDeep)),
+                    child: ButtonLabel(
+                      label: context.l10n.forgotPassword,
+                      loading: _busy == _Busy.forgot,
+                      gap: 6,
+                      style: HText.inter(size: 14, weight: FontWeight.w600, color: HColors.accentDeep),
+                    ),
                   ),
                 ),
         ),
         if (create && _passwordError == null) PasswordRules(password: _password.text),
         const SizedBox(height: 24),
-        PrimaryButton(label: create ? context.l10n.createAccount : context.l10n.signIn, loading: _loading, onPressed: _submit),
+        PrimaryButton(label: create ? context.l10n.createAccount : context.l10n.signIn, loading: _busy == _Busy.next, onPressed: _submit),
       ]),
     );
   }
@@ -292,3 +306,6 @@ class _AuthScreenState extends State<AuthScreen> {
     );
   }
 }
+
+/// The buttons on this screen that can wait on the server.
+enum _Busy { next, apple, google, forgot }

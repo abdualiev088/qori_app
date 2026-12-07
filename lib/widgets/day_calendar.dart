@@ -10,6 +10,7 @@ import '../l10n/plan_text.dart';
 import '../theme/tokens.dart';
 import 'glass.dart';
 import 'icons.dart';
+import 'press_scale.dart';
 
 /// Monday of [d]'s week, at midnight.
 DateTime mondayOf(DateTime d) {
@@ -616,30 +617,12 @@ class _MonthGrid extends StatelessWidget {
 }
 
 /// Shrinks to 0.96 while pressed (100 ms in, eased back on release).
-class _Press extends StatefulWidget {
+class _Press extends StatelessWidget {
   const _Press({required this.onTap, required this.child});
   final VoidCallback onTap;
   final Widget child;
 
   @override
-  State<_Press> createState() => _PressState();
-}
-
-class _PressState extends State<_Press> {
-  bool _down = false;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-        behavior: HitTestBehavior.opaque,
-        onTapDown: (_) => setState(() => _down = true),
-        onTapUp: (_) => setState(() => _down = false),
-        onTapCancel: () => setState(() => _down = false),
-        onTap: widget.onTap,
-        child: AnimatedScale(
-          scale: _down ? 0.96 : 1,
-          duration: MediaQuery.disableAnimationsOf(context) ? Duration.zero : const Duration(milliseconds: 120),
-          curve: Curves.easeOut,
-          child: widget.child,
-        ),
-      );
+  Widget build(BuildContext context) =>
+      PressScale(behavior: HitTestBehavior.opaque, onTap: onTap, child: child);
 }

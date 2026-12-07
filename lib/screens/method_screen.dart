@@ -10,6 +10,7 @@ import '../widgets/method_explainer.dart';
 import '../widgets/mushaf_icon.dart';
 import '../l10n/plan_text.dart';
 import '../l10n/l10n.dart';
+import '../widgets/press_scale.dart';
 
 /// The My Method tab. The first visit explains "33 repetitions"; every later
 /// visit opens on Set your plan, with the explanation folded behind "How it works".
@@ -550,7 +551,8 @@ class _Segmented<T> extends StatelessWidget {
           button: true,
           label: sub == null ? title : '$title, $sub',
           excludeSemantics: true,
-          child: GestureDetector(
+          child: PressScale(
+            scale: 0.98,
             behavior: HitTestBehavior.opaque,
             onTap: () {
               if (!on) HapticFeedback.selectionClick();
@@ -949,7 +951,7 @@ class _Chip extends StatelessWidget {
         selected: selected,
         label: label,
         excludeSemantics: true,
-        child: GestureDetector(
+        child: PressScale(
           behavior: HitTestBehavior.opaque,
           onTap: onTap,
           child: Padding(
@@ -1168,31 +1170,13 @@ class _RollingNumber extends StatelessWidget {
 }
 
 /// Shrinks a little while pressed.
-class _Pressable extends StatefulWidget {
+class _Pressable extends StatelessWidget {
   const _Pressable({required this.onTap, required this.child});
   final VoidCallback onTap;
   final Widget child;
 
   @override
-  State<_Pressable> createState() => _PressableState();
-}
-
-class _PressableState extends State<_Pressable> {
-  bool _down = false;
-
-  @override
-  Widget build(BuildContext context) => GestureDetector(
-        onTapDown: (_) => setState(() => _down = true),
-        onTapUp: (_) => setState(() => _down = false),
-        onTapCancel: () => setState(() => _down = false),
-        onTap: widget.onTap,
-        child: AnimatedScale(
-          scale: _down ? 0.98 : 1,
-          duration: const Duration(milliseconds: 120),
-          curve: Curves.easeOut,
-          child: widget.child,
-        ),
-      );
+  Widget build(BuildContext context) => PressScale(onTap: onTap, scale: 0.98, child: child);
 }
 
 // ---------------------------------------------------------------- surah picker
@@ -1286,7 +1270,8 @@ class _SurahPickerState extends State<_SurahPicker> {
                         selected: on,
                         label: '$s, ${nameOf(s)}, ${context.l10n.ayahsCount(ayahsIn(s))}',
                         excludeSemantics: true,
-                        child: GestureDetector(
+                        child: PressScale(
+                          scale: 0.98,
                           behavior: HitTestBehavior.opaque,
                           onTap: () => Navigator.of(context).pop(s),
                           child: Container(
