@@ -1376,4 +1376,59 @@ class AppLocalizationsEn extends AppLocalizations {
   String ayahsOfQuran(int count, int total) {
     return '$count of $total ayahs learned';
   }
+
+  @override
+  String get onbSkip => 'Skip';
+
+  @override
+  String get onbNext => 'Next';
+
+  @override
+  String get onbMeetTitle => 'Meet Hifdth';
+
+  @override
+  String get onbMeetBody =>
+      'Your hifz companion. He follows your plan every day: happy when you keep up, worried when you fall behind.';
+
+  @override
+  String get onbMoodOnPlan => 'On plan';
+
+  @override
+  String get onbMoodBehind => 'A bit behind';
+
+  @override
+  String get onbMoodFarBehind => 'Far behind';
+
+  @override
+  String get onbMethodTitle => '33 repetitions';
+
+  @override
+  String get onbMethodBody =>
+      'Learn a small portion each evening. On the next three mornings, recite it 33 times from memory: about 100 times in all.';
+
+  @override
+  String get onbEvening => 'Evening';
+
+  @override
+  String get onbLearn => 'Learn';
+
+  @override
+  String onbMorningN(int n) {
+    return 'Morning $n';
+  }
+
+  @override
+  String get onbListenTitle => 'Listen and repeat';
+
+  @override
+  String get onbListenBody =>
+      'Play any surah ayah by ayah, repeat an ayah as often as you need, and keep listening from the lock screen.';
+
+  @override
+  String get onbHaveAccount => 'Already have an account?';
+
+  @override
+  String onbPageOf(int n, int total) {
+    return 'Page $n of $total';
+  }
 }

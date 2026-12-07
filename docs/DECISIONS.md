@@ -126,3 +126,10 @@ From the My Method prototype (`~/method-proto`, `FLUTTER_PROMPT_33.md`), cut dow
 
 - **Chosen:** the icon is `assets/brand/hifz-logo.svg` (Hifdth with an open "HIFZ" book on emerald), rendered square and full-bleed, with no alpha, at 1024 px, then scaled to every iOS AppIcon and Android mipmap size. The SVG's own rounded-corner clip is dropped, because iOS rounds icons itself and App Store Connect rejects transparency. To regenerate, render the SVG without its `clip-path`, flatten it, and resize it (macOS `qlmanage` + `sips`; no package added).
 - **Not done yet:** an Android adaptive icon (separate foreground and background layers), and iOS dark/tinted variants.
+
+## 2026-12-07 · Splash with a blink, and three onboarding pages for new installs
+
+- **Splash, chosen:** the native launch screen is just the app background (#F4F7FB, no image), and Flutter draws the logo over the app for about 1.1 s: scale 0.94 → 1 with a strong ease-out while fading in (350 ms), Hifdth's eyes close to a sliver and open once (120 ms), then the layer fades out ease-in (250 ms, quicker than the entrance). The eyes are drawn live over `assets/brand/splash_mark.png` (the logo without its eyes) so they can blink. The app builds underneath the whole time, so the splash adds no wait. Reduce Motion: no movement, 0.5 s hold.
+- **Splash, rejected:** a static native splash image (no blink); a longer sequence with the book opening or letters drawing in (pretty once, slow every launch); a bounce on the logo.
+- **Onboarding, chosen:** three swipeable pages (meet Hifdth, the 33-repetitions method, listen and repeat) with live illustrations made from app widgets, then "Set up my plan" straight into My Method, plus a quiet "Sign in" link for returning users. Only on a new install (no flag, no plan, no progress), so updating users skip it. Page illustrations drift and fade with the swipe; dots stretch into a pill for the current page.
+- **Onboarding, rejected:** asking for the plan inside onboarding (duplicates My Method's form); showing it to everyone after this update; a sign-in wall before the app.

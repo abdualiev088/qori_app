@@ -146,6 +146,13 @@ The rules are in `lib/data/progress_sync.dart`.
 - **About:** version, reciter; Privacy policy opens https://qori-legal.pages.dev/privacy (source: `legal/`, Cloudflare Pages project qori-legal in the team account). Contact us is marked "Soon".
 - **Small Hifdth:** when Home scrolls and Hifdth flies to the corner, it turns happy (green) on the way and stays happy there whatever the plan's mood; it takes the real mood back as it lands in the card.
 
+## 11a. Launch and first-run onboarding (live)
+
+- **Splash:** every cold start shows the HIFZ logo on the app background for about 1.1 s: it settles in, Hifdth blinks once, and the layer fades to the app, which has been loading underneath. With Reduce Motion the logo just stands for 0.5 s.
+- **Onboarding** shows once, on a new install: only when `hifdth.onboarded.v1` is not set **and** there is no plan **and** no learned ayah. Someone updating the app with progress already saved never sees it.
+- Three pages: meet Hifdth (his moods), the 33-repetitions method, listen and repeat. "Skip" (top right, hidden on the last page) goes to Home. The last page's "Set up my plan" opens My Method, where the plan is set; "Already have an account? Sign in" opens Home with the sign-in screen on top.
+- Leaving onboarding any way saves the flag, so it never comes back, even if the app is killed before a plan is made.
+
 ## 12. Not built yet
 
 - Changing email or password inside the app (password reset by email works).

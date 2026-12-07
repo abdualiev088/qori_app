@@ -334,5 +334,21 @@
   "statSurahs": "Suralar",
   "statLessons": "Darslar",
   "statBestStreak": "Rekord",
-  "ayahsOfQuran": "{total} oyatdan {count} tasi yodlangan"
+  "ayahsOfQuran": "{total} oyatdan {count} tasi yodlangan",
+  "onbSkip": "Oʻtkazib yuborish",
+  "onbNext": "Keyingi",
+  "onbMeetTitle": "Hifdth bilan tanishing",
+  "onbMeetBody": "Hifzdagi hamrohingiz. U har kuni rejangizni kuzatadi: ulgurayotganingizda xursand, ortda qolsangiz xavotirda boʻladi.",
+  "onbMoodOnPlan": "Reja boʻyicha",
+  "onbMoodBehind": "Biroz ortda",
+  "onbMoodFarBehind": "Ancha ortda",
+  "onbMethodTitle": "33 takror",
+  "onbMethodBody": "Har kechqurun kichik bir qismni yodlang. Keyingi uch tongda uni yoddan 33 martadan oʻqing: jami 100 martaga yaqin.",
+  "onbEvening": "Kechqurun",
+  "onbLearn": "Yodlash",
+  "onbMorningN": "{n}-tong",
+  "onbListenTitle": "Tinglang va takrorlang",
+  "onbListenBody": "Istalgan surani oyatma-oyat tinglang, oyatni kerakli marta takrorlang va ekran qulflanganda ham tinglashda davom eting.",
+  "onbHaveAccount": "Hisobingiz bormi?",
+  "onbPageOf": "{n}/{total}-sahifa"
 }

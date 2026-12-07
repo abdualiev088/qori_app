@@ -1372,6 +1372,61 @@ class AppLocalizationsUz extends AppLocalizations {
   String ayahsOfQuran(int count, int total) {
     return '$total oyatdan $count tasi yodlangan';
   }
+
+  @override
+  String get onbSkip => 'Oʻtkazib yuborish';
+
+  @override
+  String get onbNext => 'Keyingi';
+
+  @override
+  String get onbMeetTitle => 'Hifdth bilan tanishing';
+
+  @override
+  String get onbMeetBody =>
+      'Hifzdagi hamrohingiz. U har kuni rejangizni kuzatadi: ulgurayotganingizda xursand, ortda qolsangiz xavotirda boʻladi.';
+
+  @override
+  String get onbMoodOnPlan => 'Reja boʻyicha';
+
+  @override
+  String get onbMoodBehind => 'Biroz ortda';
+
+  @override
+  String get onbMoodFarBehind => 'Ancha ortda';
+
+  @override
+  String get onbMethodTitle => '33 takror';
+
+  @override
+  String get onbMethodBody =>
+      'Har kechqurun kichik bir qismni yodlang. Keyingi uch tongda uni yoddan 33 martadan oʻqing: jami 100 martaga yaqin.';
+
+  @override
+  String get onbEvening => 'Kechqurun';
+
+  @override
+  String get onbLearn => 'Yodlash';
+
+  @override
+  String onbMorningN(int n) {
+    return '$n-tong';
+  }
+
+  @override
+  String get onbListenTitle => 'Tinglang va takrorlang';
+
+  @override
+  String get onbListenBody =>
+      'Istalgan surani oyatma-oyat tinglang, oyatni kerakli marta takrorlang va ekran qulflanganda ham tinglashda davom eting.';
+
+  @override
+  String get onbHaveAccount => 'Hisobingiz bormi?';
+
+  @override
+  String onbPageOf(int n, int total) {
+    return '$n/$total-sahifa';
+  }
 }
 
 /// The translations for Uzbek, using the Cyrillic script (`uz_Cyrl`).
@@ -2738,5 +2793,60 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   @override
   String ayahsOfQuran(int count, int total) {
     return '$total оятдан $count таси ёдланган';
+  }
+
+  @override
+  String get onbSkip => 'Ўтказиб юбориш';
+
+  @override
+  String get onbNext => 'Кейинги';
+
+  @override
+  String get onbMeetTitle => 'Hifdth билан танишинг';
+
+  @override
+  String get onbMeetBody =>
+      'Ҳифздаги ҳамроҳингиз. У ҳар куни режангизни кузатади: улгураётганингизда хурсанд, ортда қолсангиз хавотирда бўлади.';
+
+  @override
+  String get onbMoodOnPlan => 'Режа бўйича';
+
+  @override
+  String get onbMoodBehind => 'Бироз ортда';
+
+  @override
+  String get onbMoodFarBehind => 'Анча ортда';
+
+  @override
+  String get onbMethodTitle => '33 такрор';
+
+  @override
+  String get onbMethodBody =>
+      'Ҳар кечқурун кичик бир қисмни ёдланг. Кейинги уч тонгда уни ёддан 33 мартадан ўқинг: жами 100 мартага яқин.';
+
+  @override
+  String get onbEvening => 'Кечқурун';
+
+  @override
+  String get onbLearn => 'Ёдлаш';
+
+  @override
+  String onbMorningN(int n) {
+    return '$n-тонг';
+  }
+
+  @override
+  String get onbListenTitle => 'Тингланг ва такрорланг';
+
+  @override
+  String get onbListenBody =>
+      'Исталган сурани оятма-оят тингланг, оятни керакли марта такрорланг ва экран қулфланганда ҳам тинглашда давом этинг.';
+
+  @override
+  String get onbHaveAccount => 'Ҳисобингиз борми?';
+
+  @override
+  String onbPageOf(int n, int total) {
+    return '$n/$total-саҳифа';
   }
 }

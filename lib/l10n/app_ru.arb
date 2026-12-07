@@ -334,5 +334,21 @@
   "statSurahs": "Суры",
   "statLessons": "Уроки",
   "statBestStreak": "Рекорд",
-  "ayahsOfQuran": "Выучено аятов: {count} из {total}"
+  "ayahsOfQuran": "Выучено аятов: {count} из {total}",
+  "onbSkip": "Пропустить",
+  "onbNext": "Далее",
+  "onbMeetTitle": "Знакомьтесь, Hifdth",
+  "onbMeetBody": "Ваш помощник в хифзе. Он каждый день следит за планом: радуется, когда вы успеваете, и волнуется, когда отстаёте.",
+  "onbMoodOnPlan": "По плану",
+  "onbMoodBehind": "Немного отстали",
+  "onbMoodFarBehind": "Сильно отстали",
+  "onbMethodTitle": "33 повторения",
+  "onbMethodBody": "Каждый вечер учите небольшой отрывок. Три следующих утра читайте его наизусть по 33 раза: всего около 100 раз.",
+  "onbEvening": "Вечер",
+  "onbLearn": "Учить",
+  "onbMorningN": "Утро {n}",
+  "onbListenTitle": "Слушайте и повторяйте",
+  "onbListenBody": "Включайте любую суру по аятам, повторяйте аят сколько нужно и слушайте даже при заблокированном экране.",
+  "onbHaveAccount": "Уже есть аккаунт?",
+  "onbPageOf": "Страница {n} из {total}"
 }

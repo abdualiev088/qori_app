@@ -23,7 +23,11 @@ class AppShell extends StatefulWidget {
     required this.auth,
     required this.plans,
     required this.locale,
+    this.initialTab = HTab.home,
   });
+
+  /// The tab to open on; onboarding opens My Method when the user wants to set up a plan.
+  final HTab initialTab;
 
   final PlayerController player;
   final LearnedStore learned;
@@ -36,7 +40,7 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  HTab _tab = HTab.home;
+  late HTab _tab = widget.initialTab;
 
   final _playerNav = GlobalKey<NavigatorState>();
   final _playerObserver = PlayerOpenObserver();

@@ -2110,6 +2110,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'{count} of {total} ayahs learned'**
   String ayahsOfQuran(int count, int total);
+
+  /// No description provided for @onbSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Skip'**
+  String get onbSkip;
+
+  /// No description provided for @onbNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get onbNext;
+
+  /// No description provided for @onbMeetTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Meet Hifdth'**
+  String get onbMeetTitle;
+
+  /// No description provided for @onbMeetBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Your hifz companion. He follows your plan every day: happy when you keep up, worried when you fall behind.'**
+  String get onbMeetBody;
+
+  /// No description provided for @onbMoodOnPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'On plan'**
+  String get onbMoodOnPlan;
+
+  /// No description provided for @onbMoodBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'A bit behind'**
+  String get onbMoodBehind;
+
+  /// No description provided for @onbMoodFarBehind.
+  ///
+  /// In en, this message translates to:
+  /// **'Far behind'**
+  String get onbMoodFarBehind;
+
+  /// No description provided for @onbMethodTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'33 repetitions'**
+  String get onbMethodTitle;
+
+  /// No description provided for @onbMethodBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn a small portion each evening. On the next three mornings, recite it 33 times from memory: about 100 times in all.'**
+  String get onbMethodBody;
+
+  /// No description provided for @onbEvening.
+  ///
+  /// In en, this message translates to:
+  /// **'Evening'**
+  String get onbEvening;
+
+  /// No description provided for @onbLearn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get onbLearn;
+
+  /// No description provided for @onbMorningN.
+  ///
+  /// In en, this message translates to:
+  /// **'Morning {n}'**
+  String onbMorningN(int n);
+
+  /// No description provided for @onbListenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Listen and repeat'**
+  String get onbListenTitle;
+
+  /// No description provided for @onbListenBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Play any surah ayah by ayah, repeat an ayah as often as you need, and keep listening from the lock screen.'**
+  String get onbListenBody;
+
+  /// No description provided for @onbHaveAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Already have an account?'**
+  String get onbHaveAccount;
+
+  /// No description provided for @onbPageOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Page {n} of {total}'**
+  String onbPageOf(int n, int total);
 }
 
 class _AppLocalizationsDelegate

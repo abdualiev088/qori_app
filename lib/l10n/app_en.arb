@@ -1119,5 +1119,38 @@
         "type": "int"
       }
     }
+  },
+  "onbSkip": "Skip",
+  "onbNext": "Next",
+  "onbMeetTitle": "Meet Hifdth",
+  "onbMeetBody": "Your hifz companion. He follows your plan every day: happy when you keep up, worried when you fall behind.",
+  "onbMoodOnPlan": "On plan",
+  "onbMoodBehind": "A bit behind",
+  "onbMoodFarBehind": "Far behind",
+  "onbMethodTitle": "33 repetitions",
+  "onbMethodBody": "Learn a small portion each evening. On the next three mornings, recite it 33 times from memory: about 100 times in all.",
+  "onbEvening": "Evening",
+  "onbLearn": "Learn",
+  "onbMorningN": "Morning {n}",
+  "@onbMorningN": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      }
+    }
+  },
+  "onbListenTitle": "Listen and repeat",
+  "onbListenBody": "Play any surah ayah by ayah, repeat an ayah as often as you need, and keep listening from the lock screen.",
+  "onbHaveAccount": "Already have an account?",
+  "onbPageOf": "Page {n} of {total}",
+  "@onbPageOf": {
+    "placeholders": {
+      "n": {
+        "type": "int"
+      },
+      "total": {
+        "type": "int"
+      }
+    }
   }
 }

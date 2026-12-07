@@ -37,5 +37,6 @@ flutter:
 
   assets:
     - assets/audio/
+    - assets/brand/splash_mark.png
     - assets/images/
     - assets/quran/

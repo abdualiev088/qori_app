@@ -1437,4 +1437,59 @@ class AppLocalizationsRu extends AppLocalizations {
   String ayahsOfQuran(int count, int total) {
     return 'Выучено аятов: $count из $total';
   }
+
+  @override
+  String get onbSkip => 'Пропустить';
+
+  @override
+  String get onbNext => 'Далее';
+
+  @override
+  String get onbMeetTitle => 'Знакомьтесь, Hifdth';
+
+  @override
+  String get onbMeetBody =>
+      'Ваш помощник в хифзе. Он каждый день следит за планом: радуется, когда вы успеваете, и волнуется, когда отстаёте.';
+
+  @override
+  String get onbMoodOnPlan => 'По плану';
+
+  @override
+  String get onbMoodBehind => 'Немного отстали';
+
+  @override
+  String get onbMoodFarBehind => 'Сильно отстали';
+
+  @override
+  String get onbMethodTitle => '33 повторения';
+
+  @override
+  String get onbMethodBody =>
+      'Каждый вечер учите небольшой отрывок. Три следующих утра читайте его наизусть по 33 раза: всего около 100 раз.';
+
+  @override
+  String get onbEvening => 'Вечер';
+
+  @override
+  String get onbLearn => 'Учить';
+
+  @override
+  String onbMorningN(int n) {
+    return 'Утро $n';
+  }
+
+  @override
+  String get onbListenTitle => 'Слушайте и повторяйте';
+
+  @override
+  String get onbListenBody =>
+      'Включайте любую суру по аятам, повторяйте аят сколько нужно и слушайте даже при заблокированном экране.';
+
+  @override
+  String get onbHaveAccount => 'Уже есть аккаунт?';
+
+  @override
+  String onbPageOf(int n, int total) {
+    return 'Страница $n из $total';
+  }
 }
