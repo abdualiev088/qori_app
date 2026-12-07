@@ -107,3 +107,11 @@ From the My Method prototype (`~/method-proto`, `FLUTTER_PROMPT_33.md`), cut dow
 
 - **Chosen:** the account row (name, email, or "Sign in") heads Settings; Home's profile button is gone, leaving the top bar to the day pill and the offline cloud. Language rows show only each language's own name, with the script in brackets for Uzbek.
 - **Rejected:** keeping the profile button as a second way in (two entry points, and it crowded the top bar next to the day pill).
+
+## 2026-11-27 · Signing settings in an xcconfig, with a local override
+
+- **Chosen:** the team and bundle id live in `ios/Flutter/Signing.xcconfig` (team `MKY9D343NM`, `com.abdualiev088.qori`), not in the Xcode project. A git-ignored `ios/Flutter/Signing.local.xcconfig` overrides them on one Mac, so a developer without access to the paid team runs on their own iPhone with a free Personal Team and `com.abdualiev088.qori.dev` (a separate app next to the TestFlight copy). Codemagic has no local file, so it signs with the shared team.
+- **Entitlements too (2026-12-07):** `CODE_SIGN_ENTITLEMENTS` (Sign in with Apple) moved into the same file, because a free Personal Team can't sign that capability; the local file clears it, so Apple sign-in doesn't work in such a build, while Google and email still do.
+- **Why:** the bundle id belongs to the paid team, and an individual account can't add other developers for signing.
+- **Rejected:** keeping a different team as an uncommitted edit in project.pbxproj (easy to commit by mistake, conflicts on every pull).
+

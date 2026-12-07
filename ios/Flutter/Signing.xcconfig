@@ -1,0 +1,19 @@
+// Who signs the app, and its bundle id: the shared settings (the App Store
+// Connect team, used by Codemagic and TestFlight).
+//
+// To run on your own iPhone with another team (a free Personal Team, say),
+// create Flutter/Signing.local.xcconfig next to this file. It's git-ignored:
+//
+//   DEVELOPMENT_TEAM = <your team id>
+//   PRODUCT_BUNDLE_IDENTIFIER = com.abdualiev088.qori.dev
+//
+// A free team can't use com.abdualiev088.qori (it belongs to the paid team), so
+// the local copy needs its own id; it installs next to any TestFlight copy.
+// Don't change the team in Xcode's Signing tab: that writes into the project
+// file and overrides both files.
+DEVELOPMENT_TEAM = MKY9D343NM
+PRODUCT_BUNDLE_IDENTIFIER = com.abdualiev088.qori
+// Sign in with Apple. A free Personal Team can't sign it: clear it in the
+// local file with an empty CODE_SIGN_ENTITLEMENTS =
+CODE_SIGN_ENTITLEMENTS = Runner/Runner.entitlements
+#include? "Signing.local.xcconfig"
