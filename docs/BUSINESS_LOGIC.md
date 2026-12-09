@@ -148,7 +148,7 @@ The rules are in `lib/data/progress_sync.dart`.
 
 ## 11a. Launch and first-run onboarding (live)
 
-- **Splash:** every cold start shows the HIFZ logo on the app background for about 1.1 s: it settles in, Hifdth blinks once, and the layer fades to the app, which has been loading underneath. With Reduce Motion the logo just stands for 0.5 s.
+- **Splash:** every cold start shows the HIFZ logo over a soft emerald aurora that rises from the bottom of the screen for about 1.1 s: it settles in, Hifdth blinks once, and the layer fades to the app, which has been loading underneath. With Reduce Motion the logo just stands for 0.5 s.
 - **Onboarding** shows once, on a new install: only when `hifdth.onboarded.v1` is not set **and** there is no plan **and** no learned ayah. Someone updating the app with progress already saved never sees it.
 - Three pages: meet Hifdth (his moods), the 33-repetitions method, listen and repeat. "Skip" (top right, hidden on the last page) goes to Home. The last page's "Set up my plan" opens My Method, where the plan is set; "Already have an account? Sign in" opens Home with the sign-in screen on top.
 - Leaving onboarding any way saves the flag, so it never comes back, even if the app is killed before a plan is made.

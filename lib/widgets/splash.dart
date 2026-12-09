@@ -1,3 +1,5 @@
+import 'dart:math' as math;
+
 import 'package:flutter/material.dart';
 
 import '../theme/tokens.dart';
@@ -11,6 +13,11 @@ import '../theme/tokens.dart';
 /// - 0–350 ms: scale 0.94 → 1 with a strong ease-out, fading in over 280 ms;
 /// - 500–620 ms: the eyes close to a sliver and open again;
 /// - 850–1100 ms: the layer fades out, ease-in (an exit is quicker and quieter).
+///
+/// Behind the logo an emerald aurora blooms up from the bottom: soft mint,
+/// emerald and teal glows with a pale gold glint, and a mint halo right behind
+/// the logo, rising 25% of the screen into place while they fade in (0–660 ms)
+/// and drifting slowly until the layer leaves.
 ///
 /// Taps go straight through to the app once the fade starts. With Reduce Motion
 /// the logo stands still for 500 ms and then the layer is simply gone.
@@ -44,6 +51,7 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
     TweenSequenceItem(tween: Tween(begin: 0.12, end: 1.0).chain(CurveTween(curve: Curves.easeOut)), weight: 1),
   ]).animate(CurvedAnimation(parent: _c, curve: const Interval(0.45, 0.56)));
   late final _fadeOut = CurvedAnimation(parent: _c, curve: const Interval(0.77, 1, curve: Curves.easeIn));
+  late final _bloom = CurvedAnimation(parent: _c, curve: const Interval(0, 0.6, curve: Cubic(0.32, 0.72, 0, 1)));
 
   @override
   void didChangeDependencies() {
@@ -79,8 +87,11 @@ class _SplashState extends State<Splash> with SingleTickerProviderStateMixin {
             ignoring: _c.value > 0.77,
             child: Opacity(
               opacity: 1 - _fadeOut.value,
-              child: ColoredBox(
-                color: HColors.bgTop,
+              child: CustomPaint(
+                painter: _Aurora(
+                  bloom: MediaQuery.disableAnimationsOf(context) ? 1 : _bloom.value,
+                  drift: MediaQuery.disableAnimationsOf(context) ? 0 : _c.value,
+                ),
                 child: Center(
                   child: Opacity(
                     opacity: MediaQuery.disableAnimationsOf(context) ? 1 : _fadeIn.value,
@@ -168,4 +179,57 @@ class _Eye extends StatelessWidget {
   Widget build(BuildContext context) => const DecoratedBox(
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.all(Radius.circular(999))),
       );
+}
+
+/// The splash's background: the app's pale background with soft radial glows
+/// in the brand greens, gathered at the bottom like light coming up from below.
+/// [bloom] 0 → 1 lifts them into place and fades them in; [drift] 0 → 1 moves
+/// each one a few pixels on its own path so the light never looks pasted on.
+class _Aurora extends CustomPainter {
+  const _Aurora({required this.bloom, required this.drift});
+
+  final double bloom;
+  final double drift;
+
+  // x, y and radius are fractions of the screen width (y of the height);
+  // dx/dy is the drift path in px.
+  static const _glows = [
+    (x: 0.18, y: 0.95, r: 0.80, color: Color(0xFF53F5AB), a: 0.62, dx: 14.0, dy: -10.0), // mint
+    (x: 0.85, y: 1.00, r: 0.75, color: HColors.accent, a: 0.42, dx: -16.0, dy: -6.0), // emerald
+    (x: 0.55, y: 0.82, r: 0.60, color: Color(0xFF2DD4BF), a: 0.40, dx: 10.0, dy: -14.0), // teal
+    (x: 0.88, y: 0.74, r: 0.40, color: Color(0xFFFDE68A), a: 0.38, dx: -8.0, dy: -8.0), // gold glint
+    (x: 0.92, y: 0.04, r: 0.55, color: Color(0xFF7FE3C4), a: 0.18, dx: -6.0, dy: 8.0), // top light
+  ];
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    canvas.drawRect(Offset.zero & size, Paint()..color = HColors.bgTop);
+    final w = size.width, h = size.height;
+    final wave = math.sin(drift * math.pi);
+    for (final g in _glows) {
+      final center = Offset(
+        g.x * w + g.dx * wave,
+        g.y * h + (1 - bloom) * h * 0.25 + g.dy * wave,
+      );
+      _glow(canvas, center, g.r * w * (0.7 + 0.3 * bloom), g.color, g.a * bloom);
+    }
+    // The halo right behind the logo grows with it.
+    _glow(canvas, Offset(w / 2, h / 2), w * (0.30 + 0.15 * bloom), const Color(0xFF53F5AB), 0.32 * bloom);
+  }
+
+  static void _glow(Canvas canvas, Offset center, double radius, Color color, double alpha) {
+    if (alpha <= 0 || radius <= 0) return;
+    final rect = Rect.fromCircle(center: center, radius: radius);
+    canvas.drawRect(
+      rect,
+      Paint()
+        ..shader = RadialGradient(
+          colors: [color.withValues(alpha: alpha), color.withValues(alpha: alpha * 0.45), color.withValues(alpha: 0)],
+          stops: const [0, 0.5, 1],
+        ).createShader(rect),
+    );
+  }
+
+  @override
+  bool shouldRepaint(_Aurora old) => old.bloom != bloom || old.drift != drift;
 }
