@@ -146,7 +146,7 @@ The first sign-in may take up to a minute while the server wakes up.
 
 ## Скриншоты
 
-- iPhone (обязательно): 1320×2868, 1290×2796 или 1206×2622, до 10 штук. Кадры: Home с планом, плеер с повтором, список сур, My Method, карта прогресса.
+- iPhone (обязательно): класс «iPhone with Dynamic Island (medium display)» — 1206×2622 или 1179×2556, от 1 до 10 штук, PNG/JPG без прозрачности (по странице Apple Screenshot specifications, проверено 2026-12-17). Остальные размеры App Store Connect получает сам, уменьшая. Кадры (en и ru) рисует `tool/screenshots/app_store_test.dart`: главная с планом, плеер с повтором, список сур, карта прогресса, My Method.
 - iPad не нужен: приложение только для iPhone (`TARGETED_DEVICE_FAMILY = 1`, с 2026-12-17). На iPad оно всё равно ставится и открывается в режиме совместимости, как iPhone-приложение.
 
 ## Мешает отправке на проверку

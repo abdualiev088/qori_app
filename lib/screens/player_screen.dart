@@ -355,31 +355,32 @@ class _Header extends StatelessWidget {
               children: [
                 Semantics(
                   header: true,
-                  child: Row(
-                    crossAxisAlignment: CrossAxisAlignment.baseline,
-                    textBaseline: TextBaseline.alphabetic,
-                    children: [
-                      Flexible(
-                        child: Text(surahNames[surah - 1],
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: HText.inter(size: 24, weight: FontWeight.w700, letterSpacing: -0.4, height: 1.2)),
-                      ),
-                      const SizedBox(width: 8),
-                      Flexible(
-                        child: Text(surahArabicNames[surah - 1],
-                            maxLines: 1,
-                            softWrap: false,
-                            overflow: TextOverflow.fade,
-                            textDirection: TextDirection.rtl,
-                            style: HText.arabic(size: 22, color: HColors.accentDeep)),
-                      ),
-                    ],
+                  // One line: the transliteration first, then the Arabic name.
+                  // When space runs out the Arabic end is cut, never the name.
+                  child: Text.rich(
+                    TextSpan(children: [
+                      TextSpan(
+                          text: surahNames[surah - 1],
+                          style: HText.inter(size: 24, weight: FontWeight.w700, letterSpacing: -0.4, height: 1.2)),
+                      const TextSpan(text: '  '),
+                      TextSpan(
+                          text: surahArabicNames[surah - 1],
+                          style: HText.arabic(size: 22, color: HColors.accentDeep)),
+                    ]),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                   ),
                 ),
                 const SizedBox(height: 2),
-                Text(context.l10n.reciterLine(reciterName, surah, surahAyahCounts[surah - 1]),
-                    maxLines: 1,
+                // Wraps only between its parts (reciter · surah · ayahs), so on
+                // a narrow phone the count moves down whole instead of "52 ay…".
+                Text(
+                    context.l10n
+                        .reciterLine(reciterName, surah, surahAyahCounts[surah - 1])
+                        .split(' · ')
+                        .map((part) => part.replaceAll(' ', '\u00A0'))
+                        .join(' · '),
+                    maxLines: 2,
                     overflow: TextOverflow.ellipsis,
                     style: HText.inter(size: 13, weight: FontWeight.w500, color: HColors.ink2)),
               ],
@@ -844,6 +845,7 @@ class _PlayerPanel extends StatelessWidget {
                               overflow: TextOverflow.ellipsis,
                               style:
                                   HText.inter(size: 11, weight: FontWeight.w600, letterSpacing: 0.6, color: white72))),
+                      const SizedBox(width: 12),
                       _AutoSwitch(c: c),
                     ],
                   ),

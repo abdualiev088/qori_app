@@ -204,7 +204,7 @@
   "checkUpToDate": "Ilova yangilanganini tekshiring va qayta urinib koʻring.",
   "tryAgain": "Qayta urinish",
   "ayahWithText": "{n}-oyat. {text}",
-  "repeatEachAyahCaps": "HAR OYATNI TAKRORLASH",
+  "repeatEachAyahCaps": "OYAT TAKRORI",
   "audioComingSoon": "{name} uchun audio tez orada qoʻshiladi",
   "position": "Joylashuv",
   "previousAyah": "Oldingi oyat",

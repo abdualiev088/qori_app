@@ -23,6 +23,9 @@ Future<void> settle(WidgetTester tester) async {
   }
 }
 
+/// The player's subtitle keeps each part on one line with non-breaking spaces.
+String nb(String s) => s.split(' · ').map((p) => p.replaceAll(' ', '\u00A0')).join(' · ');
+
 void main() {
   setUp(() {
     HText.useGoogleFonts = false;
@@ -110,7 +113,7 @@ void main() {
     await settle(tester);
 
     expect(find.byType(PlayerScreen), findsOneWidget);
-    expect(find.text('Alijon Qori · Surah 2 · 286 ayahs'), findsOneWidget);
+    expect(find.text(nb('Alijon Qori · Surah 2 · 286 ayahs')), findsOneWidget);
     await waitForAyah(tester, 142); // scrolled to the row's first ayah
     expect(player.surah, isNull); // only reading until an ayah is tapped
 
@@ -189,7 +192,7 @@ void main() {
     await settle(tester);
     await waitForAyah(tester, 2);
     expect(find.byType(PlayerScreen), findsOneWidget);
-    expect(find.text('Alijon Qori · Surah 1 · 7 ayahs'), findsOneWidget);
+    expect(find.text(nb('Alijon Qori · Surah 1 · 7 ayahs')), findsOneWidget);
     expect(player.surah, 68);
     expect(engine.playing, isTrue);
     expect(miniShowing(tester), isTrue);

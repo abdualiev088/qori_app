@@ -887,7 +887,7 @@ class AppLocalizationsUz extends AppLocalizations {
   }
 
   @override
-  String get repeatEachAyahCaps => 'HAR OYATNI TAKRORLASH';
+  String get repeatEachAyahCaps => 'OYAT TAKRORI';
 
   @override
   String audioComingSoon(String name) {
@@ -2311,7 +2311,7 @@ class AppLocalizationsUzCyrl extends AppLocalizationsUz {
   }
 
   @override
-  String get repeatEachAyahCaps => 'ҲАР ОЯТНИ ТАКРОРЛАШ';
+  String get repeatEachAyahCaps => 'ОЯТ ТАКРОРИ';
 
   @override
   String audioComingSoon(String name) {

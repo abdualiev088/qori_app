@@ -927,7 +927,7 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
-  String get repeatEachAyahCaps => 'ПОВТОР КАЖДОГО АЯТА';
+  String get repeatEachAyahCaps => 'ПОВТОР АЯТА';
 
   @override
   String audioComingSoon(String name) {

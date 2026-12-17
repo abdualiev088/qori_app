@@ -204,7 +204,7 @@
   "checkUpToDate": "Проверьте, что приложение обновлено, и попробуйте ещё раз.",
   "tryAgain": "Попробовать снова",
   "ayahWithText": "Аят {n}. {text}",
-  "repeatEachAyahCaps": "ПОВТОР КАЖДОГО АЯТА",
+  "repeatEachAyahCaps": "ПОВТОР АЯТА",
   "audioComingSoon": "Аудио для суры {name} скоро появится",
   "position": "Позиция",
   "previousAyah": "Предыдущий аят",
