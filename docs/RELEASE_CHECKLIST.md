@@ -11,7 +11,7 @@
 - [x] Подпись Android-релиза читается из `android/key.properties` (не в git). (Claude)
 - [x] Flutter обновлён до 3.50.1; `flutter analyze` без ошибок и предупреждений, `flutter test` — 102 из 102. (Claude)
 - [x] Privacy Policy — ссылка на экране входа и в Настройках → О приложении. Terms пока просто текст: страницы условий нет.
-- [ ] Иконка приложения и экран запуска (сейчас стандартные Flutter). (дизайн → Claude)
+- [x] Иконка приложения (Hifdth с книгой HIFZ, исходник `assets/brand/hifz-logo.svg`) и заставка с логотипом.
 - [ ] Встроенный Al-Qalam (18 МБ в `assets/audio`): когда аудио будет на сервере, решить, оставлять ли его в сборке.
 
 ## 2. Аудио всех сур
@@ -50,7 +50,7 @@
 - [x] Google: экран согласия опубликован (In production) — войти может любой аккаунт Google. Название Qori на этом экране Google пока не показывает: для этого нужна проверка бренда (Branding), её лучше проходить со своим доменом.
 - [x] Бэкенд на Render: сервис `qori-api` (Frankfurt, бесплатный план) — `https://qori-api.onrender.com/v1`, база — Neon-проект qori; в Codemagic адрес задан в `codemagic.yaml`. Бесплатный сервер засыпает через ~15 мин без запросов, первый запрос ждёт до минуты. Приложение будит сервер при запуске и при возврате (`ApiClient.wake`). Чтобы он не засыпал совсем, его раз в 10 минут опрашивает внешний сервис (`/health`).
 - [x] Бэкенд: web client ID `665244744578-jftm0h5vvp7tgvm2frc9564dk1hsim82.apps.googleusercontent.com` в `GOOGLE_CLIENT_IDS`, bundle id `com.abdualiev088.qori` — аудитория для Apple.
-- [ ] Заполнить App Privacy (какие данные собираются) и Export Compliance (только HTTPS → обычно «нет»).
+- [ ] App Privacy заполнен (`docs/APP_STORE.md`), осталось нажать Publish владельцу аккаунта. Export Compliance закрыт ключом `ITSAppUsesNonExemptEncryption = false` в `Info.plist`.
 - [ ] Сборка на Mac:
   `flutter build ipa --dart-define=QORI_API_URL=https://api.<домен>/v1 --dart-define=GOOGLE_IOS_CLIENT_ID=… --dart-define=GOOGLE_SERVER_CLIENT_ID=…`
   затем загрузить через Xcode Organizer или Transporter.
