@@ -68,6 +68,7 @@ The rules are in `lib/data/progress_sync.dart`.
 - **When it syncs:** on launch, when the app returns to the foreground, and after every save.
 - **Offline:** every change is saved on the phone first and queued. Server errors keep everything queued. While offline the app retries every 10 seconds, so the queue goes out as soon as the internet is back.
 - **Offline indicator:** while the server can't be reached, a glass cloud icon (crossed out) appears left of the profile icon on Home, in the same style. Tapping it explains that changes are saved on the phone and will sync when back online. It disappears on the next successful request.
+- **Waking the server:** the free hosting plan puts the server to sleep after 15 minutes without requests, and it then takes about 40 seconds to answer. On launch and on return to the foreground the app asks it to wake (`/health`), and requests sent meanwhile wait up to 75 seconds for it instead of failing after the usual 15.
 - **The cloud icon is pinned:** they stay at the top right while the page scrolls under them.
 
 ## 7. Hifdth's mood (live)

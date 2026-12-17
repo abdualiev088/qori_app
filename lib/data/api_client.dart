@@ -112,12 +112,16 @@ class ApiClient {
       {required this.baseUrl,
       required TokenStore tokens,
       http.Client? client,
-      this.timeout = const Duration(seconds: 15)})
+      this.timeout = const Duration(seconds: 15),
+      this.wakeTimeout = const Duration(seconds: 75)})
       : _store = tokens,
         _http = client ?? http.Client();
 
   final String baseUrl;
   final Duration timeout;
+
+  /// How long [wake] waits: a free Render server takes about 40 s to start.
+  final Duration wakeTimeout;
   final TokenStore _store;
   final http.Client _http;
 
@@ -148,6 +152,27 @@ class ApiClient {
     await _store.write(tokens);
   }
 
+  Future<void>? _waking;
+
+  /// Wakes the server: the free hosting plan puts it to sleep after 15
+  /// minutes without requests, and it then needs about 40 s to answer.
+  ///
+  /// Called on launch and when the app comes back, so the server is usually
+  /// up by the time someone signs in. Requests sent meanwhile wait for it
+  /// instead of failing after [timeout]. Asks `/health` beside the API
+  /// (`https://host/health` for `https://host/v1`); never throws, and doesn't
+  /// change [online], since only real requests decide that.
+  Future<void> wake() => _waking ??= _doWake().whenComplete(() => _waking = null);
+
+  Future<void> _doWake() async {
+    try {
+      final request = http.Request('GET', Uri.parse(baseUrl).resolve('/health'));
+      await http.Response.fromStream(await sendAllowingDevHttp(_http, request).timeout(wakeTimeout));
+    } catch (_) {
+      // Offline or still asleep: the real request reports it.
+    }
+  }
+
   Future<dynamic> get(String path) => _send('GET', path);
   Future<dynamic> post(String path, [Object? body]) => _send('POST', path, body);
   Future<dynamic> put(String path, Object? body) => _send('PUT', path, body);
@@ -174,6 +199,7 @@ class ApiClient {
   }
 
   Future<http.Response> _raw(String method, String path, Object? body, String? access) async {
+    await _waking;
     final request = http.Request(method, Uri.parse('$baseUrl$path'))
       ..headers['Accept'] = 'application/json'
       ..headers.addAll({if (access != null) 'Authorization': 'Bearer $access'});

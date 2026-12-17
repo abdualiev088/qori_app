@@ -48,7 +48,7 @@
 - [x] Sign in with Apple: capability включена у App ID, профиль «Qori App Store» перевыпущен, `ios/Runner/Runner.entitlements`. (Claude)
 - [x] Google Sign-In: проект Google Cloud «Qori» (`qori-516014`, аккаунт maxparis956@gmail.com), клиенты «Qori iOS» и «Qori server» (web). ID — значения по умолчанию в `lib/data/social_sign_in.dart`, reversed iOS ID — URL scheme в `Info.plist`. (Claude)
 - [x] Google: экран согласия опубликован (In production) — войти может любой аккаунт Google. Название Qori на этом экране Google пока не показывает: для этого нужна проверка бренда (Branding), её лучше проходить со своим доменом.
-- [x] Бэкенд на Render: сервис `qori-api` (Frankfurt, бесплатный план) — `https://qori-api.onrender.com/v1`, база — Neon-проект qori; в Codemagic адрес задан в `codemagic.yaml`. Бесплатный сервер засыпает через ~15 мин без запросов, первый запрос ждёт до минуты.
+- [x] Бэкенд на Render: сервис `qori-api` (Frankfurt, бесплатный план) — `https://qori-api.onrender.com/v1`, база — Neon-проект qori; в Codemagic адрес задан в `codemagic.yaml`. Бесплатный сервер засыпает через ~15 мин без запросов, первый запрос ждёт до минуты. Приложение будит сервер при запуске и при возврате (`ApiClient.wake`). Чтобы он не засыпал совсем, его раз в 10 минут опрашивает внешний сервис (`/health`).
 - [x] Бэкенд: web client ID `665244744578-jftm0h5vvp7tgvm2frc9564dk1hsim82.apps.googleusercontent.com` в `GOOGLE_CLIENT_IDS`, bundle id `com.abdualiev088.qori` — аудитория для Apple.
 - [ ] Заполнить App Privacy (какие данные собираются) и Export Compliance (только HTTPS → обычно «нет»).
 - [ ] Сборка на Mac:

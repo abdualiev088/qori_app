@@ -35,6 +35,8 @@ Future<void> main() async {
   );
   final prefs = await SharedPreferences.getInstance();
   final api = ApiClient(baseUrl: defaultApiUrl(), tokens: SecureTokenStore());
+  // The free server sleeps when unused: start waking it before anything needs it.
+  unawaited(api.wake());
   // Recitation audio: downloaded from the public bucket on first play, then kept on the device.
   final audio = AudioCache(baseUrl: defaultAudioUrl(), prefs: prefs);
   final player = PlayerController(JustAudioEngine(handler), prefs, source: RemoteSurahSource(audio));
@@ -61,6 +63,7 @@ Future<void> main() async {
   unawaited(auth.loadMe().then((_) => auth.dropUnlessSignedIn()).then((_) => sync.sync()));
   unawaited(audio.refreshCatalog());
   AppLifecycleListener(onResume: () {
+    unawaited(api.wake());
     sync.sync();
     audio.refreshCatalog();
   });
