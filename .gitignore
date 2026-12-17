@@ -10,3 +10,6 @@ build/
 .vscode/
 *.iml
 .DS_Store
+
+# Python bytecode cache
+__pycache__/
