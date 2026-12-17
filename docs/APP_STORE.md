@@ -151,10 +151,18 @@ The first sign-in may take up to a minute while the server wakes up.
 
 ## Мешает отправке на проверку
 
+Сверено с App Store Connect 2026-12-17.
+
 - [x] Иконка: Hifdth с книгой HIFZ.
-- [ ] Опубликовать App Privacy (кнопка Publish).
-- [ ] Copyright и тестовый аккаунт для проверки (вводит владелец).
+- [x] App Privacy опубликован владельцем.
 - [x] Скриншоты: по 5 кадров en и ru загружены в слот iPhone with Dynamic Island (medium display) 2026-12-17.
-- [ ] Разрешения на чтение Алижона кори и на перевод Sahih International.
-- [ ] Письма для сброса пароля не отправляются.
-- [x] iPad: выпускаем только для iPhone (2026-12-17). В силу вступает со следующей сборки из Codemagic.
+- [x] iPad: выпускаем только для iPhone (2026-12-17). Сборка 9 (только iPhone) прикреплена к версии 1.0.
+- [ ] Версия 1.0: Copyright, тестовый аккаунт (Sign-In Information) и контакт для проверяющего (имя, фамилия, телефон, email) — вводит владелец.
+- [x] Возрастной рейтинг: все ответы None / No, вышло 4+ (2026-12-17).
+- [ ] App Information: Content Rights.
+- [x] Pricing and Availability: Free, 174 страны без материкового Китая (для него App Compliance требует Security Assessment и декларацию об AI-контенте), плюс будущие страны автоматически (2026-12-17).
+- [ ] Разрешения на чтение Алижона кори и на перевод Sahih International (без них в Content Rights честно ответить нельзя).
+- [ ] Письма для сброса пароля: код на сервере готов (Brevo), осталось владельцу завести Brevo и задать на Render EMAIL_BACKEND, BREVO_API_KEY, DEFAULT_FROM_EMAIL.
+- [ ] Сервер на бесплатном Render засыпает; с ним на проверку лучше не отправлять (см. заметки для проверки).
+
+Не обязательно: App Accessibility (необязательные метки на странице), Marketing URL. Digital Services Act: аккаунт указан как non-trader.
