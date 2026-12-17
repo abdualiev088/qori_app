@@ -154,7 +154,7 @@ The first sign-in may take up to a minute while the server wakes up.
 - [x] Иконка: Hifdth с книгой HIFZ.
 - [ ] Опубликовать App Privacy (кнопка Publish).
 - [ ] Copyright и тестовый аккаунт для проверки (вводит владелец).
-- [ ] Скриншоты.
+- [x] Скриншоты: по 5 кадров en и ru загружены в слот iPhone with Dynamic Island (medium display) 2026-12-17.
 - [ ] Разрешения на чтение Алижона кори и на перевод Sahih International.
 - [ ] Письма для сброса пароля не отправляются.
 - [x] iPad: выпускаем только для iPhone (2026-12-17). В силу вступает со следующей сборки из Codemagic.
