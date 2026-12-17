@@ -134,3 +134,9 @@ From the My Method prototype (`~/method-proto`, `FLUTTER_PROMPT_33.md`), cut dow
 - **Splash, rejected:** a static native splash image (no blink); a longer sequence with the book opening or letters drawing in (pretty once, slow every launch); a bounce on the logo.
 - **Onboarding, chosen:** three swipeable pages (meet Hifdth, the 33-repetitions method, listen and repeat) with live illustrations made from app widgets, then "Set up my plan" straight into My Method, plus a quiet "Sign in" link for returning users. Only on a new install (no flag, no plan, no progress), so updating users skip it. Page illustrations drift and fade with the swipe; dots stretch into a pill for the current page.
 - **Onboarding, rejected:** asking for the plan inside onboarding (duplicates My Method's form); showing it to everyone after this update; a sign-in wall before the app.
+
+## Only iPhone, no iPad (2026-12-17)
+
+- **Chosen: iPhone only** (`TARGETED_DEVICE_FAMILY = 1`). App Store does not require iPad support. iPads can still install Qori and run it as an iPhone app in compatibility mode.
+- **Why:** an iPad version needs its own layout, its own review on iPad and 13" screenshots, and the screens are drawn for a phone.
+- **Rejected: iPhone and iPad** (`"1,2"`). Once a version ships with iPad support, Apple does not let later versions drop it, so starting with iPhone only keeps the choice open.
